@@ -18,7 +18,8 @@ type MainEcobase struct {
 
 	ID                      int       `bun:"id,pk,autoincrement"`                           // รหัสข้อมูล (PK)
 	CheckedBy               int       `bun:"checked_by,notnull"`                            // รหัสผู้บันทึกข้อมูล
-	RecordDate              time.Time `bun:"record_date,notnull"`                           // วันที่บันทึกข้อมูล
+	CheckedDate             time.Time `bun:"checked_date,type:date,notnull"`                // วันที่ตรวจสอบ
+	CheckedTime             time.Time `bun:"checked_time,type:time,notnull"`                // เวลาที่ตรวจสอบ
 	ElectricityUsage        *float64  `bun:"electricity_usage"`                             // การใช้ไฟฟ้า (หน่วย)
 	WaterUsage              *float64  `bun:"water_usage"`                                   // การใช้น้ำ (ลูกบาศก์เมตร)
 	WastewaterInflow        *float64  `bun:"wastewater_inflow"`                             // น้ำเสียที่ไหลเข้า (ลูกบาศก์เมตร)
