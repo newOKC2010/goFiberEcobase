@@ -43,13 +43,6 @@ func Register(db *bun.DB) fiber.Handler {
 			})
 		}
 
-		if err := handlerRegister.CheckCIDWithAPI(req.CID); err != nil {
-			return c.Status(400).JSON(registerUtils.RegisterResponse{
-				Success: false,
-				Message: err.Error(),
-			})
-		}
-
 		ctx := context.Background()
 
 		cidExists, err := handlerRegister.CheckCIDExists(ctx, db, req.CID)

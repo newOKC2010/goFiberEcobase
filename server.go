@@ -8,6 +8,7 @@ import (
 	cors "go-fiber-ecobase/src/controller/cors"
 	conn "go-fiber-ecobase/src/database/connection"
 	loadenv "go-fiber-ecobase/src/loadenv"
+	"go-fiber-ecobase/src/routes"
 )
 
 func main() {
@@ -22,6 +23,8 @@ func main() {
 	cors.CorsConfig(app)
 
 	log.Printf("Server started on port: %s", port)
+
+	routes.SetupAuthRoutes(app, conn.Db)
 
 	if err := app.Listen(":" + port); err != nil {
 		log.Fatal(err)

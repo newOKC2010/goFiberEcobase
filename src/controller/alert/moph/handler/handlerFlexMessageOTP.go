@@ -22,10 +22,10 @@ func CreateOTPFlexMessage(otpCode, fullName string) mophAlertUtils.FlexMessage {
 				Contents: []interface{}{
 					mophAlertUtils.FlexText{
 						Type:   "text",
-						Text:   "� ระบบลงข้อมูลทรัพยากร",
+						Text:   "🌿 ระบบลงข้อมูลทรัพยากร",
 						Weight: "bold",
 						Size:   "md",
-						Color:  "#357ddcff",
+						Color:  "#6ee778ff",
 					},
 				},
 			},

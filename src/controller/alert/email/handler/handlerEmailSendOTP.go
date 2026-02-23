@@ -19,9 +19,9 @@ func CreateOTPEmailHTML(otpCode, fullName string) string {
     <div style="max-width: 600px; margin: 40px auto; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
         
         <!-- Header -->
-        <div style="background: linear-gradient(135deg, #dc3545 0%%, #c82333 100%%); padding: 30px; text-align: center;">
-            <h1 style="margin: 0; color: white; font-size: 24px;">� ระบบลงข้อมูลทรัพยากร</h1>
-            <p style="margin: 10px 0 0 0; color: rgba(255,255,255,0.9); font-size: 14px;">Ambulance Check System</p>
+        <div style="background: linear-gradient(135deg, #43a047 0%%, #2e7d32 100%%); padding: 30px; text-align: center;">
+            <h1 style="margin: 0; color: white; font-size: 24px;">🌿 ระบบลงข้อมูลทรัพยากร</h1>
+            <p style="margin: 10px 0 0 0; color: rgba(255,255,255,0.9); font-size: 14px;">Ecobase System</p>
         </div>
         
         <!-- Body -->
@@ -34,9 +34,9 @@ func CreateOTPEmailHTML(otpCode, fullName string) string {
             </p>
             
             <!-- OTP Box -->
-            <div style="background: #fff5f5; border: 2px dashed #dc3545; border-radius: 8px; padding: 30px; text-align: center; margin: 30px 0;">
+            <div style="background: #f1fff4; border: 2px dashed #6ee778; border-radius: 8px; padding: 30px; text-align: center; margin: 30px 0;">
                 <p style="margin: 0 0 10px 0; color: #888; font-size: 12px; text-transform: uppercase; letter-spacing: 1px;">รหัส OTP ของคุณ</p>
-                <div style="font-size: 36px; font-weight: bold; color: #dc3545; letter-spacing: 8px; font-family: 'Courier New', monospace;">
+                <div style="font-size: 36px; font-weight: bold; color: #2e7d32; letter-spacing: 8px; font-family: 'Courier New', monospace;">
                     %s
                 </div>
             </div>
@@ -50,8 +50,8 @@ func CreateOTPEmailHTML(otpCode, fullName string) string {
                 </p>
             </div>
             
-            <div style="background: #f8d7da; border-left: 4px solid #dc3545; padding: 15px; margin: 20px 0; border-radius: 4px;">
-                <p style="margin: 0; color: #721c24; font-size: 13px;">
+            <div style="background: #e8f5e9; border-left: 4px solid #43a047; padding: 15px; margin: 20px 0; border-radius: 4px;">
+                <p style="margin: 0; color: #1b5e20; font-size: 13px;">
                     ⚠️ <strong>คำเตือน:</strong> กรุณาอย่าแชร์รหัสนี้กับผู้อื่น<br>
                     เจ้าหน้าที่จะไม่ขอรหัส OTP จากคุณทางใดๆ ทั้งสิ้น
                 </p>
