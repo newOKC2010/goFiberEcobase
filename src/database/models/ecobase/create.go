@@ -7,7 +7,7 @@ import (
 )
 
 type EcobaseStatus struct {
-	bun.BaseModel `bun:"table:ecobase_status,alias:es"`
+	bun.BaseModel `bun:"table:status_ecobase,alias:es"`
 
 	StatusID   int    `bun:"status_id,pk,autoincrement"` // รหัสสถานะ (PK)
 	StatusName string `bun:"status_name,notnull"`        // ชื่อสถานะ
