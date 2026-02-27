@@ -15,7 +15,7 @@ func VerifyToken(db *bun.DB, userID int64, token string) error {
 
 	err := db.NewSelect().
 		Model(tokenRecord).
-		Where("user_er_id = ?", userID).
+		Where("user_ecobase_id = ?", userID).
 		Where("token = ?", token).
 		Where("expires_at > ?", time.Now()).
 		Scan(ctx)
@@ -29,7 +29,7 @@ func GetUserByID(db *bun.DB, userID int64) (*UserEcobaseInfo, error) {
 
 	err := db.NewSelect().
 		Model(user).
-		Where("u.id = ?", userID).
+		Where("id = ?", userID).
 		Scan(ctx)
 
 	if err != nil {

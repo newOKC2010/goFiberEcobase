@@ -25,6 +25,7 @@ func main() {
 	log.Printf("Server started on port: %s", port)
 
 	routes.SetupAuthRoutes(app, conn.Db)
+	routes.SetupEcobaseRoutes(app, conn.Db)
 
 	if err := app.Listen(":" + port); err != nil {
 		log.Fatal(err)
