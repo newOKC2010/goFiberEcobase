@@ -16,26 +16,27 @@ type EcobaseStatus struct {
 type MainEcobase struct {
 	bun.BaseModel `bun:"table:main_ecobase,alias:me"`
 
-	ID                      int       `bun:"id,pk,autoincrement"`                           // รหัสข้อมูล (PK)
-	CheckedBy               int       `bun:"checked_by,notnull"`                            // รหัสผู้บันทึกข้อมูล
-	CheckedDate             time.Time `bun:"checked_date,type:date,notnull"`                // วันที่ตรวจสอบ
-	CheckedTime             time.Time `bun:"checked_time,type:time,notnull"`                // เวลาที่ตรวจสอบ
-	ElectricityUsage        *float64  `bun:"electricity_usage"`                             // การใช้ไฟฟ้า (หน่วย)
-	WaterUsage              *float64  `bun:"water_usage"`                                   // การใช้น้ำ (ลูกบาศก์เมตร)
-	WastewaterInflow        *float64  `bun:"wastewater_inflow"`                             // น้ำเสียที่ไหลเข้า (ลูกบาศก์เมตร)
-	WastewaterOutflow       *float64  `bun:"wastewater_outflow"`                            // น้ำเสียที่ไหลออก (ลูกบาศก์เมตร)
-	ChemicalUsage           *float64  `bun:"chemical_usage"`                                // การใช้สารเคมี (กิโลกรัม)
-	TreatmentSystemStatusID *int      `bun:"treatment_system_status_id"`                    // สถานะระบบบำบัดน้ำเสีย
-	WaterPumpStatusID       *int      `bun:"water_pump_status_id"`                          // สถานะปั๊มน้ำ
-	AeratorStatusID         *int      `bun:"aerator_status_id"`                             // สถานะเครื่องเติมอากาศ
-	WastewaterMixerStatusID *int      `bun:"wastewater_mixer_status_id"`                    // สถานะเครื่องกวนน้ำเสีย
-	ChemicalMixerStatusID   *int      `bun:"chemical_mixer_status_id"`                      // สถานะเครื่องกวนสารเคมี
-	SludgePumpStatusID      *int      `bun:"sludge_pump_status_id"`                         // สถานะปั๊มสูบตะกอน
-	PhValue                 *float64  `bun:"ph_value"`                                      // ค่า pH
-	SludgeRemoval           *float64  `bun:"sludge_removal"`                                // ปริมาณตะกอนที่กำจัด (ลูกบาศก์เมตร)
-	ResidualChlorine        *float64  `bun:"residual_chlorine"`                             // คลอรีนคงเหลือ (มิลลิกรัม/ลิตร)
-	CreatedAt               time.Time `bun:"created_at,nullzero,default:current_timestamp"` // วันที่สร้างข้อมูล
-	UpdatedAt               time.Time `bun:"updated_at,nullzero,default:current_timestamp"` // วันที่แก้ไขล่าสุด
+	ID                      int        `bun:"id,pk,autoincrement"`                           // รหัสข้อมูล (PK)
+	CheckedBy               int        `bun:"checked_by,notnull"`                            // รหัสผู้บันทึกข้อมูล
+	CheckedDate             time.Time  `bun:"checked_date,type:date,notnull"`                // วันที่ตรวจสอบ
+	CheckedTime             time.Time  `bun:"checked_time,type:time,notnull"`                // เวลาที่ตรวจสอบ
+	ElectricityUsage        *float64   `bun:"electricity_usage"`                             // การใช้ไฟฟ้า (หน่วย)
+	WaterUsage              *float64   `bun:"water_usage"`                                   // การใช้น้ำ (ลูกบาศก์เมตร)
+	WastewaterInflow        *float64   `bun:"wastewater_inflow"`                             // น้ำเสียที่ไหลเข้า (ลูกบาศก์เมตร)
+	WastewaterOutflow       *float64   `bun:"wastewater_outflow"`                            // น้ำเสียที่ไหลออก (ลูกบาศก์เมตร)
+	ChemicalUsage           *float64   `bun:"chemical_usage"`                                // การใช้สารเคมี (กิโลกรัม)
+	TreatmentSystemStatusID *int       `bun:"treatment_system_status_id"`                    // สถานะระบบบำบัดน้ำเสีย
+	WaterPumpStatusID       *int       `bun:"water_pump_status_id"`                          // สถานะปั๊มน้ำ
+	AeratorStatusID         *int       `bun:"aerator_status_id"`                             // สถานะเครื่องเติมอากาศ
+	WastewaterMixerStatusID *int       `bun:"wastewater_mixer_status_id"`                    // สถานะเครื่องกวนน้ำเสีย
+	ChemicalMixerStatusID   *int       `bun:"chemical_mixer_status_id"`                      // สถานะเครื่องกวนสารเคมี
+	SludgePumpStatusID      *int       `bun:"sludge_pump_status_id"`                         // สถานะปั๊มสูบตะกอน
+	PhValue                 *float64   `bun:"ph_value"`                                      // ค่า pH
+	SludgeRemoval           *float64   `bun:"sludge_removal"`                                // ปริมาณตะกอนที่กำจัด (ลูกบาศก์เมตร)
+	ResidualChlorine        *float64   `bun:"residual_chlorine"`                             // คลอรีนคงเหลือ (มิลลิกรัม/ลิตร)
+	CreatedAt               time.Time  `bun:"created_at,nullzero,default:current_timestamp"` // วันที่สร้างข้อมูล
+	UpdatedAt               time.Time  `bun:"updated_at,nullzero,default:current_timestamp"` // วันที่แก้ไขล่าสุด
+	DeletedAt               *time.Time `bun:"deleted_at"`                                    // วันที่ลบข้อมูล (soft delete)
 
 	TreatmentSystemStatus *EcobaseStatus `bun:"rel:belongs-to,join:treatment_system_status_id=status_id"` // สถานะระบบบำบัดน้ำเสีย
 	WaterPumpStatus       *EcobaseStatus `bun:"rel:belongs-to,join:water_pump_status_id=status_id"`       // สถานะปั๊มน้ำ

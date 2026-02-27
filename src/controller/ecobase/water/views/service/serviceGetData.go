@@ -21,7 +21,8 @@ func GetEcobaseDataByUser(db *bun.DB, userID int, startDate, endDate, startTime,
 		Relation("WastewaterMixerStatus").
 		Relation("ChemicalMixerStatus").
 		Relation("SludgePumpStatus").
-		Where("checked_by = ?", userID)
+		Where("checked_by = ?", userID).
+		Where("deleted_at IS NULL")
 
 	if startDate != "" && endDate != "" {
 		query = query.Where("checked_date BETWEEN ? AND ?", startDate, endDate)
@@ -68,7 +69,8 @@ func GetAllEcobaseData(db *bun.DB, startDate, endDate, startTime, endTime string
 		Relation("AeratorStatus").
 		Relation("WastewaterMixerStatus").
 		Relation("ChemicalMixerStatus").
-		Relation("SludgePumpStatus")
+		Relation("SludgePumpStatus").
+		Where("deleted_at IS NULL")
 
 	if startDate != "" && endDate != "" {
 		query = query.Where("checked_date BETWEEN ? AND ?", startDate, endDate)
