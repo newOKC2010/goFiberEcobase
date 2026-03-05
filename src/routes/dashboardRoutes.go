@@ -12,7 +12,7 @@ import (
 )
 
 func SetupDashboardRoutes(app fiber.Router, db *bun.DB) {
-	prefix := app.Group("/dashboard")
+	prefix := app.Group("/dashboard-water")
 
 	prefix.Get("/average", middleware.AuthGuards(db, nil), ratelimit.RateLimitByUsers(30, 1*time.Minute), mainDashboard.GetDashboard(db))
 	prefix.Get("/sum", middleware.AuthGuards(db, nil), ratelimit.RateLimitByUsers(30, 1*time.Minute), mainDashboard.GetSum(db))
