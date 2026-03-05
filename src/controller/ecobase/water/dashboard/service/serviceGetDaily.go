@@ -10,7 +10,20 @@ import (
 
 func GetDailyData(db *bun.DB, userID int, role string, startDate, endDate, startTime, endTime string) ([]utilsDashboard.DailyData, error) {
 	ctx := context.Background()
-	var dailyData []utilsDashboard.DailyData
+
+	type DailySumData struct {
+		Year              int      `bun:"year"`
+		Month             int      `bun:"month"`
+		Day               int      `bun:"day"`
+		ElectricityUsage  *float64 `bun:"electricity_usage_sum"`
+		WaterUsage        *float64 `bun:"water_usage_sum"`
+		WastewaterInflow  *float64 `bun:"wastewater_inflow_sum"`
+		WastewaterOutflow *float64 `bun:"wastewater_outflow_sum"`
+		ChemicalUsage     *float64 `bun:"chemical_usage_sum"`
+		SludgeRemoval     *float64 `bun:"sludge_removal_sum"`
+	}
+
+	var sumData []DailySumData
 
 	query := db.NewSelect().
 		Table("main_ecobase").
@@ -23,12 +36,6 @@ func GetDailyData(db *bun.DB, userID int, role string, startDate, endDate, start
 		ColumnExpr("ROUND(SUM(wastewater_outflow)::numeric, 2) as wastewater_outflow_sum").
 		ColumnExpr("ROUND(SUM(chemical_usage)::numeric, 2) as chemical_usage_sum").
 		ColumnExpr("ROUND(SUM(sludge_removal)::numeric, 2) as sludge_removal_sum").
-		ColumnExpr("MAX(treatment_system_status_id) as treatment_system_status_id").
-		ColumnExpr("MAX(water_pump_status_id) as water_pump_status_id").
-		ColumnExpr("MAX(aerator_status_id) as aerator_status_id").
-		ColumnExpr("MAX(wastewater_mixer_status_id) as wastewater_mixer_status_id").
-		ColumnExpr("MAX(chemical_mixer_status_id) as chemical_mixer_status_id").
-		ColumnExpr("MAX(sludge_pump_status_id) as sludge_pump_status_id").
 		Where("deleted_at IS NULL")
 
 	if role != "admin" && role != "super_admin" {
@@ -45,6 +52,66 @@ func GetDailyData(db *bun.DB, userID int, role string, startDate, endDate, start
 
 	query = query.GroupExpr("EXTRACT(YEAR FROM checked_date)").GroupExpr("EXTRACT(MONTH FROM checked_date)").GroupExpr("EXTRACT(DAY FROM checked_date)").Order("year").Order("month").Order("day")
 
-	err := query.Scan(ctx, &dailyData)
-	return dailyData, err
+	if err := query.Scan(ctx, &sumData); err != nil {
+		return nil, err
+	}
+
+	var dailyData []utilsDashboard.DailyData
+
+	for _, day := range sumData {
+		item := utilsDashboard.DailyData{
+			Year:              day.Year,
+			Month:             day.Month,
+			Day:               day.Day,
+			ElectricityUsage:  day.ElectricityUsage,
+			WaterUsage:        day.WaterUsage,
+			WastewaterInflow:  day.WastewaterInflow,
+			WastewaterOutflow: day.WastewaterOutflow,
+			ChemicalUsage:     day.ChemicalUsage,
+			SludgeRemoval:     day.SludgeRemoval,
+		}
+
+		var statusData struct {
+			TreatmentSystemStatusName *string `bun:"treatment_system_status_name"`
+			WaterPumpStatusName       *string `bun:"water_pump_status_name"`
+			AeratorStatusName         *string `bun:"aerator_status_name"`
+			WastewaterMixerStatusName *string `bun:"wastewater_mixer_status_name"`
+			ChemicalMixerStatusName   *string `bun:"chemical_mixer_status_name"`
+			SludgePumpStatusName      *string `bun:"sludge_pump_status_name"`
+		}
+
+		statusQuery := db.NewSelect().
+			TableExpr("main_ecobase me").
+			ColumnExpr("(SELECT es.status_name FROM status_ecobase es WHERE es.status_id = me.treatment_system_status_id) as treatment_system_status_name").
+			ColumnExpr("(SELECT es.status_name FROM status_ecobase es WHERE es.status_id = me.water_pump_status_id) as water_pump_status_name").
+			ColumnExpr("(SELECT es.status_name FROM status_ecobase es WHERE es.status_id = me.aerator_status_id) as aerator_status_name").
+			ColumnExpr("(SELECT es.status_name FROM status_ecobase es WHERE es.status_id = me.wastewater_mixer_status_id) as wastewater_mixer_status_name").
+			ColumnExpr("(SELECT es.status_name FROM status_ecobase es WHERE es.status_id = me.chemical_mixer_status_id) as chemical_mixer_status_name").
+			ColumnExpr("(SELECT es.status_name FROM status_ecobase es WHERE es.status_id = me.sludge_pump_status_id) as sludge_pump_status_name").
+			Where("me.deleted_at IS NULL").
+			Where("EXTRACT(YEAR FROM me.checked_date) = ?", day.Year).
+			Where("EXTRACT(MONTH FROM me.checked_date) = ?", day.Month).
+			Where("EXTRACT(DAY FROM me.checked_date) = ?", day.Day)
+
+		if role != "admin" && role != "super_admin" {
+			statusQuery = statusQuery.Where("me.checked_by = ?", userID)
+		}
+
+		statusQuery = statusQuery.Order("me.checked_time DESC").Limit(1)
+
+		if err := statusQuery.Scan(ctx, &statusData); err != nil {
+			return nil, err
+		}
+
+		item.TreatmentSystemStatusName = statusData.TreatmentSystemStatusName
+		item.WaterPumpStatusName = statusData.WaterPumpStatusName
+		item.AeratorStatusName = statusData.AeratorStatusName
+		item.WastewaterMixerStatusName = statusData.WastewaterMixerStatusName
+		item.ChemicalMixerStatusName = statusData.ChemicalMixerStatusName
+		item.SludgePumpStatusName = statusData.SludgePumpStatusName
+
+		dailyData = append(dailyData, item)
+	}
+
+	return dailyData, nil
 }

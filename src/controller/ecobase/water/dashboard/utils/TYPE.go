@@ -39,21 +39,21 @@ type MonthlySumData struct {
 }
 
 type DailyData struct {
-	Year                    int      `bun:"year" json:"year"`
-	Month                   int      `bun:"month" json:"month"`
-	Day                     int      `bun:"day" json:"day"`
-	ElectricityUsage        *float64 `bun:"electricity_usage_sum" json:"electricity_usage_sum"`
-	WaterUsage              *float64 `bun:"water_usage_sum" json:"water_usage_sum"`
-	WastewaterInflow        *float64 `bun:"wastewater_inflow_sum" json:"wastewater_inflow_sum"`
-	WastewaterOutflow       *float64 `bun:"wastewater_outflow_sum" json:"wastewater_outflow_sum"`
-	ChemicalUsage           *float64 `bun:"chemical_usage_sum" json:"chemical_usage_sum"`
-	SludgeRemoval           *float64 `bun:"sludge_removal_sum" json:"sludge_removal_sum"`
-	TreatmentSystemStatusID *int     `bun:"treatment_system_status_id" json:"treatment_system_status_id"`
-	WaterPumpStatusID       *int     `bun:"water_pump_status_id" json:"water_pump_status_id"`
-	AeratorStatusID         *int     `bun:"aerator_status_id" json:"aerator_status_id"`
-	WastewaterMixerStatusID *int     `bun:"wastewater_mixer_status_id" json:"wastewater_mixer_status_id"`
-	ChemicalMixerStatusID   *int     `bun:"chemical_mixer_status_id" json:"chemical_mixer_status_id"`
-	SludgePumpStatusID      *int     `bun:"sludge_pump_status_id" json:"sludge_pump_status_id"`
+	Year                      int      `bun:"year" json:"year"`
+	Month                     int      `bun:"month" json:"month"`
+	Day                       int      `bun:"day" json:"day"`
+	ElectricityUsage          *float64 `bun:"electricity_usage_sum" json:"electricity_usage_sum"`
+	WaterUsage                *float64 `bun:"water_usage_sum" json:"water_usage_sum"`
+	WastewaterInflow          *float64 `bun:"wastewater_inflow_sum" json:"wastewater_inflow_sum"`
+	WastewaterOutflow         *float64 `bun:"wastewater_outflow_sum" json:"wastewater_outflow_sum"`
+	ChemicalUsage             *float64 `bun:"chemical_usage_sum" json:"chemical_usage_sum"`
+	SludgeRemoval             *float64 `bun:"sludge_removal_sum" json:"sludge_removal_sum"`
+	TreatmentSystemStatusName *string  `bun:"treatment_system_status_name" json:"treatment_system_status_name"`
+	WaterPumpStatusName       *string  `bun:"water_pump_status_name" json:"water_pump_status_name"`
+	AeratorStatusName         *string  `bun:"aerator_status_name" json:"aerator_status_name"`
+	WastewaterMixerStatusName *string  `bun:"wastewater_mixer_status_name" json:"wastewater_mixer_status_name"`
+	ChemicalMixerStatusName   *string  `bun:"chemical_mixer_status_name" json:"chemical_mixer_status_name"`
+	SludgePumpStatusName      *string  `bun:"sludge_pump_status_name" json:"sludge_pump_status_name"`
 }
 
 type DashboardResponse struct {
