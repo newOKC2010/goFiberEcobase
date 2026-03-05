@@ -15,7 +15,7 @@ import (
 )
 
 func SetupEcobaseRoutes(app fiber.Router, db *bun.DB) {
-	prefix := app.Group("/ecobase")
+	prefix := app.Group("/ecobase-water")
 
 	prefix.Get("/views", middleware.AuthGuards(db, nil), ratelimit.RateLimitByUsers(30, 1*time.Minute), mainViewsWater.GetEcobaseViews(db))
 	prefix.Post("/add", middleware.AuthGuards(db, nil), ratelimit.RateLimitByUsers(20, 1*time.Minute), mainAddWater.AddEcobaseData(db))
