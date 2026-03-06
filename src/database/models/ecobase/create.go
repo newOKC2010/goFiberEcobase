@@ -6,6 +6,7 @@ import (
 	"github.com/uptrace/bun"
 )
 
+// water models
 type EcobaseStatus struct {
 	bun.BaseModel `bun:"table:status_ecobase,alias:es"`
 
@@ -46,9 +47,34 @@ type MainEcobase struct {
 	SludgePumpStatus      *EcobaseStatus `bun:"rel:belongs-to,join:sludge_pump_status_id=status_id"`      // สถานะปั๊มสูบตะกอน
 }
 
+// Waste models
+type WasteType struct {
+	bun.BaseModel `bun:"table:waste_type_ecobase,alias:wt"`
+
+	ID   int    `bun:"id,pk,autoincrement"`
+	Name string `bun:"name,notnull"`
+}
+
+type WasteMain struct {
+	bun.BaseModel `bun:"table:waste_main_ecobase,alias:wm"`
+
+	ID          int        `bun:"id,pk,autoincrement"`
+	CheckedBy   int        `bun:"checked_by,notnull"`
+	WasteTypeID int        `bun:"waste_type_id,notnull"`
+	Amount      float64    `bun:"amount,type:numeric(10,2),notnull"`
+	RecordDate  time.Time  `bun:"record_date,type:date,notnull"`
+	CreatedAt   time.Time  `bun:"created_at,nullzero,default:current_timestamp"`
+	UpdatedAt   time.Time  `bun:"updated_at,nullzero,default:current_timestamp"`
+	DeletedAt   *time.Time `bun:"deleted_at"`
+
+	WasteType *WasteType `bun:"rel:belongs-to,join:waste_type_id=id"`
+}
+
 func GetModelsEcobase() []interface{} {
 	return []interface{}{
 		(*EcobaseStatus)(nil),
 		(*MainEcobase)(nil),
+		(*WasteType)(nil),
+		(*WasteMain)(nil),
 	}
 }
