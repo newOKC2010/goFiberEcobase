@@ -7,6 +7,7 @@ import (
 	"github.com/uptrace/bun"
 
 	mainAddWaste "go-fiber-ecobase/src/controller/ecobase/waste/add"
+	mainUpdateWaste "go-fiber-ecobase/src/controller/ecobase/waste/update"
 	mainViewsWaste "go-fiber-ecobase/src/controller/ecobase/waste/views"
 	mainAddWater "go-fiber-ecobase/src/controller/ecobase/water/add"
 	mainDeleteWater "go-fiber-ecobase/src/controller/ecobase/water/delete"
@@ -30,4 +31,5 @@ func SetupEcobaseRoutes(app fiber.Router, db *bun.DB) {
 
 	prefixWaste.Get("/views", middleware.AuthGuards(db, nil), ratelimit.RateLimitByUsers(30, 1*time.Minute), mainViewsWaste.GetWasteViews(db))
 	prefixWaste.Post("/add", middleware.AuthGuards(db, nil), ratelimit.RateLimitByUsers(20, 1*time.Minute), mainAddWaste.AddWasteData(db))
+	prefixWaste.Put("/update", middleware.AuthGuards(db, nil), ratelimit.RateLimitByUsers(20, 1*time.Minute), mainUpdateWaste.UpdateWasteData(db))
 }
