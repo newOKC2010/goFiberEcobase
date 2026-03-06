@@ -1,6 +1,7 @@
 package modelEcobase
 
 import (
+	modelAuth "go-fiber-ecobase/src/database/models/auth"
 	"time"
 
 	"github.com/uptrace/bun"
@@ -67,7 +68,8 @@ type WasteMain struct {
 	UpdatedAt   time.Time  `bun:"updated_at,nullzero,default:current_timestamp"`
 	DeletedAt   *time.Time `bun:"deleted_at"`
 
-	WasteType *WasteType `bun:"rel:belongs-to,join:waste_type_id=id"`
+	WasteType *WasteType             `bun:"rel:belongs-to,join:waste_type_id=id"`
+	User      *modelAuth.UserEcobase `bun:"rel:belongs-to,join:checked_by=id"`
 }
 
 func GetModelsEcobase() []interface{} {

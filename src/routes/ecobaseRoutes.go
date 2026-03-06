@@ -7,6 +7,7 @@ import (
 	"github.com/uptrace/bun"
 
 	mainAddWaste "go-fiber-ecobase/src/controller/ecobase/waste/add"
+	mainViewsWaste "go-fiber-ecobase/src/controller/ecobase/waste/views"
 	mainAddWater "go-fiber-ecobase/src/controller/ecobase/water/add"
 	mainDeleteWater "go-fiber-ecobase/src/controller/ecobase/water/delete"
 	mainUpdateWater "go-fiber-ecobase/src/controller/ecobase/water/update"
@@ -16,6 +17,7 @@ import (
 )
 
 func SetupEcobaseRoutes(app fiber.Router, db *bun.DB) {
+	// water
 	prefix := app.Group("/ecobase-water")
 
 	prefix.Get("/views", middleware.AuthGuards(db, nil), ratelimit.RateLimitByUsers(30, 1*time.Minute), mainViewsWater.GetEcobaseViews(db))
@@ -23,6 +25,9 @@ func SetupEcobaseRoutes(app fiber.Router, db *bun.DB) {
 	prefix.Put("/update", middleware.AuthGuards(db, nil), ratelimit.RateLimitByUsers(20, 1*time.Minute), mainUpdateWater.UpdateEcobaseData(db))
 	prefix.Delete("/delete", middleware.AuthGuards(db, nil), ratelimit.RateLimitByUsers(20, 1*time.Minute), mainDeleteWater.DeleteEcobaseData(db))
 
+	// waste
 	prefixWaste := app.Group("/ecobase-waste")
+
+	prefixWaste.Get("/views", middleware.AuthGuards(db, nil), ratelimit.RateLimitByUsers(30, 1*time.Minute), mainViewsWaste.GetWasteViews(db))
 	prefixWaste.Post("/add", middleware.AuthGuards(db, nil), ratelimit.RateLimitByUsers(20, 1*time.Minute), mainAddWaste.AddWasteData(db))
 }
