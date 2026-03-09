@@ -25,10 +25,10 @@ export default function SidebarHeader({ user, onClose }: SidebarHeaderProps) {
       </button>
 
       <div className="flex items-center gap-3">
-        <span className="material-symbols-outlined text-blue-500 text-3xl" style={{ fontVariationSettings: "'wght' 700" }}>
-          Clinical_Notes
+        <span className="material-symbols-outlined text-emerald-500 text-3xl" style={{ fontVariationSettings: "'wght' 700" }}>
+          energy_savings_leaf
         </span>
-        <h1 className="text-xl font-bold text-gray-800">REQ-FORM</h1>
+        <h1 className="text-xl font-bold text-gray-800">E-COBASE</h1>
       </div>
       
       {user && (

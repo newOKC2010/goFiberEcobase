@@ -2,11 +2,8 @@ import { API_BASE_URL, API_ENDPOINTS } from '@/global/globalApi';
 
 export const USER_ROLES = {
   USER: 'user',
-  STAFF: 'staff',
   ADMIN: 'admin',
   SUPER_ADMIN: 'super_admin',
-  LEAD: 'lead',
-  LEAD_ORGANI: 'lead_organi'
 } as const;
 
 export interface UserStaffInfo {

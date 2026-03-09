@@ -37,7 +37,7 @@ export const OtpModal = ({ isOpen, onClose, email, onVerify, loading = false }: 
       title="ยืนยัน OTP"
       contentClassName="!bg-white/80 !backdrop-blur-xl !border !border-white/50"
       icon={
-        <span className="material-symbols-outlined text-5xl text-red-500"
+        <span className="material-symbols-outlined text-5xl text-emerald-500"
           style={{
             fontVariationSettings: "'wght' 700",
             fontSize: 'clamp(2rem, 5vw, 3rem)',
@@ -73,14 +73,14 @@ export const OtpModal = ({ isOpen, onClose, email, onVerify, loading = false }: 
               customWidth={200}
               loading={loading}
               disabled={loading || otp.length !== 6}
-              className="rounded-2xl bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white"
+              className="rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white"
               icon="check_circle"
             >
               ยืนยัน
             </Button>
           </div>
 
-          <p className="text-center text-red-500 text-xs font-bold flex items-center justify-center gap-1">
+          <p className="text-center text-emerald-500 text-xs font-bold flex items-center justify-center gap-1">
             <span className="material-symbols-outlined text-sm"
               style={{
                 fontVariationSettings: "'wght' 700",

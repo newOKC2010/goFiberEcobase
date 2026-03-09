@@ -16,24 +16,19 @@ interface SidebarProps {
 
 const ALL_MENUS = [
   { 
-    name: 'รายงาน', 
-    icon: 'description', 
-    excludeRoles: [USER_ROLES.USER] as string[],
+    name: 'ข้อมูลน้ำ', 
+    icon: 'water_drop', 
     children: [
-      { name: 'ขอรายงาน', path: '/req/report/main', icon: 'edit_note', excludeRoles: [] as string[] },
-      { name: 'อนุมัติจากหัวหน้าแผนก', path: '/req/report/lead', icon: 'task_alt', excludeRoles: [USER_ROLES.USER, USER_ROLES.STAFF, USER_ROLES.ADMIN, USER_ROLES.LEAD_ORGANI] as string[] },
-      { name: 'อนุมัติจาก IT', path: '/req/report/admin', icon: 'verified', excludeRoles: [USER_ROLES.USER, USER_ROLES.STAFF, USER_ROLES.LEAD, USER_ROLES.LEAD_ORGANI] as string[] },
-      { name: 'อนุมัติจากหัวหน้า IT', path: '/req/report/leadIT', icon: 'admin_panel_settings', excludeRoles: [USER_ROLES.USER, USER_ROLES.STAFF, USER_ROLES.ADMIN] as string[], requireDepartment: 'IT' },
-      { name: 'ยืนยันการส่งข้อมูล', path: '/req/report/adminConfirm', icon: 'check_circle', excludeRoles: [USER_ROLES.USER, USER_ROLES.STAFF, USER_ROLES.LEAD, USER_ROLES.LEAD_ORGANI] as string[] }
+      { name: 'Dashboard', path: '/ecobase/water/dashboard', icon: 'Bar_Chart_4_Bars' },
+      { name: 'จัดการข้อมูล', path: '/ecobase/water/manage', icon: 'edit_note' }
     ]
   },
   { 
-    name: 'CCTVวงจรปิด', 
-    icon: 'videocam', 
-    excludeRoles: [] as string[],
+    name: 'ข้อมูลขยะ', 
+    icon: 'delete', 
     children: [
-      { name: 'ขอดูกล้อง', path: '/req/cctv/main', icon: 'video_camera_front', excludeRoles: [] as string[] },
-      { name: 'อนุมัติคำขอ', path: '/req/cctv/admin', icon: 'verified', excludeRoles: [USER_ROLES.USER, USER_ROLES.STAFF, USER_ROLES.LEAD] as string[] }
+      { name: 'Dashboard', path: '/ecobase/waste/dashboard', icon: 'Bar_Chart_4_Bars' },
+      { name: 'จัดการข้อมูล', path: '/ecobase/waste/manage', icon: 'edit_note' }
     ]
   }
 ];
@@ -46,19 +41,7 @@ export default function Sidebar({ user }: SidebarProps) {
   const closeSidebar = () => setIsOpen(false);
   const toggleSidebar = () => setIsOpen(true);
 
-  const filteredMenus = ALL_MENUS.filter(menu => 
-    !user?.role || !menu.excludeRoles.includes(user.role)
-  ).map(menu => {
-    if (menu.children) {
-      const filteredChildren = menu.children.filter(child => {
-        const roleMatch = !user?.role || !child.excludeRoles.includes(user.role);
-        const deptMatch = !child.requireDepartment || user?.department_name === child.requireDepartment || user?.role === USER_ROLES.SUPER_ADMIN;
-        return roleMatch && deptMatch;
-      });
-      return filteredChildren.length > 0 ? { ...menu, children: filteredChildren } : null;
-    }
-    return menu;
-  }).filter((menu): menu is NonNullable<typeof menu> => menu !== null);
+  const filteredMenus = ALL_MENUS;
 
   return (
     <>

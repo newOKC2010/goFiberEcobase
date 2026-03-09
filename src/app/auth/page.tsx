@@ -48,7 +48,7 @@ export default function AuthPage() {
       setShowLoginSuccess(true);
 
       setTimeout(() => {
-        router.push('/main/carChecked');
+        router.push('/ecobase/water/dashboard');
       }, 2000);
     }
   };

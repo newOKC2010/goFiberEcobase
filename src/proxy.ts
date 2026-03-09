@@ -6,7 +6,7 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // ถ้าไม่มี token และพยายามเข้า /req
-  if (pathname.startsWith('/req') && !token) {
+  if (pathname.startsWith('/ecobase') && !token) {
     const url = new URL('/auth', request.url);
     url.searchParams.set('error', 'no_token');
     return NextResponse.redirect(url);
@@ -14,11 +14,11 @@ export function proxy(request: NextRequest) {
 
   // ถ้ามี token และอยู่หน้า /auth ให้ไปหน้า /req/report
   if (pathname === '/auth' && token) {
-    return NextResponse.redirect(new URL('/req/report/main', request.url));
+    return NextResponse.redirect(new URL('/ecobase/water', request.url));
   }
 
-  // ป้องกัน cache สำหรับหน้า /req/* (ป้องกัน bfcache)
-  if (pathname.startsWith('/req')) {
+  // ป้องกัน cache สำหรับหน้า /ecobase/* (ป้องกัน bfcache)
+  if (pathname.startsWith('/ecobase')) {
     const response = NextResponse.next();
     response.headers.set('Cache-Control', 'private, no-cache, no-store, max-age=0, must-revalidate');
     response.headers.set('Pragma', 'no-cache');
@@ -30,5 +30,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/req/:path*', '/auth']
+  matcher: ['/ecobase/:path*', '/auth']
 };
