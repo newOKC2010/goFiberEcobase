@@ -7,5 +7,9 @@ export const API_ENDPOINTS = {
     REGISTER: '/auth/register',
     STATUS: '/auth/status',
   },
-
+  WATER_DASHBOARD: {
+    AVERAGE: '/dashboard-water/average',
+    SUM: '/dashboard-water/sum',
+    STATUS: '/dashboard-water/status',
+  },
 }

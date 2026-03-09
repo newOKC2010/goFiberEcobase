@@ -39,7 +39,6 @@ export default function HeaderFiltersYear({ currentYear, onYearSelect }: YearSel
     return (
         <div ref={dropdownRef} className="relative">
             <button
-                type="button"
                 onClick={handleDropdownToggle}
                 className="px-3 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold 
                          rounded-lg transition-colors cursor-pointer border border-blue-200 text-sm"
@@ -56,7 +55,6 @@ export default function HeaderFiltersYear({ currentYear, onYearSelect }: YearSel
                     
                     {years.map((year) => (
                         <button
-                            type="button"
                             key={year}
                             onClick={() => handleYearSelect(year)}
                             className={`

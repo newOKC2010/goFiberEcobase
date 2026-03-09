@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { DatePickerProps } from './handler/datePickerTypes'
+import HeaderFiltersYear from './headerFiltersYear'
 import { 
   THAI_MONTHS, 
   THAI_DAYS, 
@@ -10,8 +11,7 @@ import {
   getDaysInMonth, 
   navigateMonth, 
   isSameDate, 
-  isToday,
-  isDateDisabled
+  isToday
 } from './handler/datePickerHandlers'
 
 export default function HeaderFiltersDate({ selectedDate, onDateChange, closeCalendar }: DatePickerProps) {
@@ -27,6 +27,10 @@ export default function HeaderFiltersDate({ selectedDate, onDateChange, closeCal
 
     const handleNavigateMonth = (direction: 'prev' | 'next') => {
         setCurrentDate(prev => navigateMonth(prev, direction))
+    }
+
+    const handleYearChange = (year: number) => {
+        setCurrentDate(prev => new Date(year, prev.getMonth(), 1))
     }
 
     // Close calendar when clicking outside
@@ -57,22 +61,20 @@ export default function HeaderFiltersDate({ selectedDate, onDateChange, closeCal
 
     return (
         <div ref={calendarRef} className="flex-1 max-w-full sm:max-w-xs relative">
-            <label className="flex items-center gap-2 text-lg font-bold text-gray-800 mb-2">
-                <span className="material-symbols-outlined text-blue-500 text-sm"
+            <label className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-2 ml-1">
+                <span className="material-symbols-outlined text-emerald-500 text-xl"
                 style={{ 
-                    fontVariationSettings: "'wght' 400",
-                    fontSize: 'clamp(2rem, 5vw, 2rem)',
-                    transition: 'all 0.3s ease'
+                    fontVariationSettings: "'wght' 700"
                 }}
-                >Calendar_Check</span>
+                >calendar_month</span>
                 วันที่
             </label>
             
             <button
                 type="button"
                 onClick={() => setShowCalendar(!showCalendar)}
-                className="w-full px-4 py-3 text-left bg-white border border-gray-300 rounded-lg shadow-sm 
-                         hover:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+                className="w-full px-3 py-2 text-left bg-white border border-gray-300 rounded-lg shadow-sm 
+                         hover:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500
                          transition-all duration-200 font-bold text-gray-900 cursor-pointer"
             >
                 <div className="flex items-center justify-between">
@@ -100,10 +102,14 @@ export default function HeaderFiltersDate({ selectedDate, onDateChange, closeCal
                             <span className="material-symbols-outlined text-gray-600 font-bold">chevron_left</span>
                         </button>
                         
-                        <div className="text-center">
+                        <div className="flex flex-col items-center gap-1">
                             <div className="text-lg font-bold text-gray-900">
-                                {THAI_MONTHS[currentDate.getMonth()]} {currentDate.getFullYear() + 543}
+                                {THAI_MONTHS[currentDate.getMonth()]}
                             </div>
+                            <HeaderFiltersYear
+                                currentYear={currentDate.getFullYear()}
+                                onYearSelect={(year) => setCurrentDate(new Date(year, currentDate.getMonth(), 1))}
+                            />
                         </div>
                         
                         <button
@@ -127,18 +133,17 @@ export default function HeaderFiltersDate({ selectedDate, onDateChange, closeCal
                     {/* Calendar Grid */}
                     <div className="grid grid-cols-7 gap-1 ">
                         {getDaysInMonth(currentDate).map((date, index) => {
-                            const isPastOrDisabled = date ? isDateDisabled(date) : true
                             return (
                                 <button
                                     type="button"
                                     key={index}
-                                    onClick={() => date && !isPastOrDisabled && handleDateSelect(date)}
-                                    disabled={!date || isPastOrDisabled}
+                                    onClick={() => date && handleDateSelect(date)}
+                                    disabled={!date}
                                     className={`h-10 rounded-lg text-sm font-bold transition-colors
                                         ${!date ? 'invisible' : ''}
-                                        ${isPastOrDisabled ? 'text-gray-300 cursor-not-allowed bg-gray-50' : 'hover:bg-blue-200 focus:bg-blue-100 cursor-pointer'}
-                                        ${date && isSameDate(formatAPIDate(date), selectedDate) ? 'bg-blue-500 text-white hover:bg-blue-600' : !isPastOrDisabled ? 'text-gray-900' : ''}
-                                        ${date && isToday(date) && !isPastOrDisabled ? 'ring-2 ring-blue-300' : ''}`}
+                                        ${date ? 'hover:bg-emerald-200 focus:bg-emerald-100 cursor-pointer' : ''}
+                                        ${date && isSameDate(formatAPIDate(date), selectedDate) ? 'bg-emerald-500 text-white hover:bg-emerald-600' : 'text-gray-900'}
+                                        ${date && isToday(date) ? 'ring-2 ring-emerald-300' : ''}`}
                                 >
                                     {date?.getDate()}
                                 </button>
@@ -151,8 +156,8 @@ export default function HeaderFiltersDate({ selectedDate, onDateChange, closeCal
                         <button
                             type="button"
                             onClick={() => handleDateSelect(new Date())}
-                            className="w-full py-2 text-sm bg-blue-50 hover:bg-blue-100 text-blue-700 
-                                     font-bold rounded-lg transition-colors border border-blue-200 cursor-pointer"
+                            className="w-full py-2 text-sm bg-emerald-50 hover:bg-emerald-100 text-emerald-700 
+                                     font-bold rounded-lg transition-colors border border-emerald-200 cursor-pointer"
                         >
                             วันนี้
                         </button>

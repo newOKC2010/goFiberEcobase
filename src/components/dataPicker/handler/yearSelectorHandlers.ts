@@ -3,7 +3,7 @@
 // Year generation and formatting
 export const generateYearRange = (): number[] => {
   const thisYear = new Date().getFullYear()
-  const startYear = thisYear - 5
+  const startYear = thisYear - 20
   const endYear = thisYear
   return Array.from({ length: endYear - startYear + 1 }, (_, i) => startYear + i)
 }

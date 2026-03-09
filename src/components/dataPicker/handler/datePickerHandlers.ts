@@ -72,25 +72,3 @@ export const isSameDate = (date1: string, date2: string): boolean => {
 export const isToday = (date: Date): boolean => {
   return formatAPIDate(date) === getTodayDate()
 }
-
-// ตรวจสอบว่าวันที่เป็นอดีตหรือไม่ (ก่อนวันนี้)
-export const isPastDate = (date: Date): boolean => {
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
-  const checkDate = new Date(date)
-  checkDate.setHours(0, 0, 0, 0)
-  return checkDate < today
-}
-
-// ตรวจสอบว่าวันที่เป็น disable หรือไม่สำหรับ date picker
-export const isDateDisabled = (date: Date, minDate?: string): boolean => {
-  if (isPastDate(date)) return true
-  if (minDate) {
-    const minDateObj = new Date(minDate)
-    minDateObj.setHours(0, 0, 0, 0)
-    const checkDate = new Date(date)
-    checkDate.setHours(0, 0, 0, 0)
-    return checkDate < minDateObj
-  }
-  return false
-}

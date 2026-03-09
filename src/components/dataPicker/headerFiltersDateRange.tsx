@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import HeaderFiltersYear from './headerFiltersYear'
 import { DatePickerProps } from './handler/datePickerTypes'
 import { 
   THAI_MONTHS, 
@@ -11,8 +12,7 @@ import {
   navigateMonth, 
   createNewDateWithYear, 
   isSameDate, 
-  isToday,
-  isDateDisabled
+  isToday 
 } from './handler/datePickerHandlers'
 
 interface DateRangePickerProps {
@@ -41,6 +41,10 @@ export default function HeaderFiltersDateRange({ startDate, endDate, onStartDate
     setCurrentDate(prev => navigateMonth(prev, direction))
   }
 
+  const handleYearChange = (year: number) => {
+    setCurrentDate(prev => createNewDateWithYear(prev, year))
+  }
+
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent | TouchEvent) => {
       if (calendarRef.current && !calendarRef.current.contains(event.target as Node)) {
@@ -60,10 +64,10 @@ export default function HeaderFiltersDateRange({ startDate, endDate, onStartDate
   }, [showCalendar])
 
   return (
-    <div ref={calendarRef} className="flex flex-col gap-4 flex-1">
+    <div ref={calendarRef} className="flex flex-col sm:flex-row gap-4 flex-1">
       {/* Start Date */}
-      <div className="flex-1 max-w-full relative">
-        <label className="flex items-center gap-2 text-sm font-bold text-gray-800 mb-2">
+      <div className="flex-1 max-w-full sm:max-w-xs relative">
+        <label className="flex items-center gap-2 text-lg font-bold text-gray-800 mb-2">
           <span className="material-symbols-outlined text-blue-500 text-sm">Calendar_Check</span>
           วันที่เริ่มต้น
         </label>
@@ -90,15 +94,16 @@ export default function HeaderFiltersDateRange({ startDate, endDate, onStartDate
                           animate-in fade-in-0 zoom-in-95 duration-200 p-4">
             
             <div className="flex items-center justify-between mb-4">
-              <button type="button" onClick={() => handleNavigateMonth('prev')} className="p-2 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer">
+              <button onClick={() => handleNavigateMonth('prev')} className="p-2 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer">
                 <span className="material-symbols-outlined text-gray-600 font-bold">chevron_left</span>
               </button>
               
               <div className="text-center">
-                <div className="text-lg font-bold text-gray-900">{THAI_MONTHS[currentDate.getMonth()]} {currentDate.getFullYear() + 543}</div>
+                <div className="text-lg font-bold text-gray-900 mb-1">{THAI_MONTHS[currentDate.getMonth()]}</div>
+                <HeaderFiltersYear currentYear={currentDate.getFullYear()} onYearSelect={handleYearChange} />
               </div>
               
-              <button type="button" onClick={() => handleNavigateMonth('next')} className="p-2 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer">
+              <button onClick={() => handleNavigateMonth('next')} className="p-2 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer">
                 <span className="material-symbols-outlined text-gray-600 font-bold">chevron_right</span>
               </button>
             </div>
@@ -110,28 +115,23 @@ export default function HeaderFiltersDateRange({ startDate, endDate, onStartDate
             </div>
 
             <div className="grid grid-cols-7 gap-1">
-              {getDaysInMonth(currentDate).map((date, index) => {
-                const isPastOrDisabled = date ? isDateDisabled(date) : true
-                return (
-                  <button
-                    type="button"
-                    key={index}
-                    onClick={() => date && !isPastOrDisabled && handleDateSelect(date)}
-                    disabled={!date || isPastOrDisabled}
-                    className={`h-10 rounded-lg text-sm font-bold transition-colors
-                      ${!date ? 'invisible' : ''}
-                      ${isPastOrDisabled ? 'text-gray-300 cursor-not-allowed bg-gray-50' : 'hover:bg-blue-200 focus:bg-blue-100 cursor-pointer'}
-                      ${date && isSameDate(formatAPIDate(date), startDate) ? 'bg-blue-500 text-white hover:bg-blue-600' : !isPastOrDisabled ? 'text-gray-900' : ''}
-                      ${date && isToday(date) && !isPastOrDisabled ? 'ring-2 ring-blue-300' : ''}`}
-                  >
-                    {date?.getDate()}
-                  </button>
-                )
-              })}
+              {getDaysInMonth(currentDate).map((date, index) => (
+                <button
+                  key={index}
+                  onClick={() => date && handleDateSelect(date)}
+                  disabled={!date}
+                  className={`h-10 rounded-lg text-sm font-bold transition-colors cursor-pointer
+                    ${!date ? 'invisible' : 'hover:bg-blue-200 focus:bg-blue-100'}
+                    ${date && isSameDate(formatAPIDate(date), startDate) ? 'bg-blue-500 text-white hover:bg-blue-600' : 'text-gray-900'}
+                    ${date && isToday(date) ? 'ring-2 ring-blue-300' : ''}`}
+                >
+                  {date?.getDate()}
+                </button>
+              ))}
             </div>
 
             <div className="mt-4 pt-3 border-t border-gray-100">
-              <button type="button" onClick={() => handleDateSelect(new Date())} className="w-full py-2 text-sm bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold rounded-lg transition-colors border border-blue-200 cursor-pointer">
+              <button onClick={() => handleDateSelect(new Date())} className="w-full py-2 text-sm bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold rounded-lg transition-colors border border-blue-200 cursor-pointer">
                 วันนี้
               </button>
             </div>
@@ -140,8 +140,8 @@ export default function HeaderFiltersDateRange({ startDate, endDate, onStartDate
       </div>
 
       {/* End Date */}
-      <div className="flex-1 max-w-full relative">
-        <label className="flex items-center gap-2 text-sm font-bold text-gray-800 mb-2">
+      <div className="flex-1 max-w-full sm:max-w-xs relative">
+        <label className="flex items-center gap-2 text-lg font-bold text-gray-800 mb-2">
           <span className="material-symbols-outlined text-blue-500 text-sm">Event</span>
           วันที่สิ้นสุด
         </label>
@@ -168,15 +168,16 @@ export default function HeaderFiltersDateRange({ startDate, endDate, onStartDate
                           animate-in fade-in-0 zoom-in-95 duration-200 p-4">
             
             <div className="flex items-center justify-between mb-4">
-              <button type="button" onClick={() => handleNavigateMonth('prev')} className="p-2 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer">
+              <button onClick={() => handleNavigateMonth('prev')} className="p-2 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer">
                 <span className="material-symbols-outlined text-gray-600 font-bold">chevron_left</span>
               </button>
               
               <div className="text-center">
-                <div className="text-lg font-bold text-gray-900">{THAI_MONTHS[currentDate.getMonth()]} {currentDate.getFullYear() + 543}</div>
+                <div className="text-lg font-bold text-gray-900 mb-1">{THAI_MONTHS[currentDate.getMonth()]}</div>
+                <HeaderFiltersYear currentYear={currentDate.getFullYear()} onYearSelect={handleYearChange} />
               </div>
               
-              <button type="button" onClick={() => handleNavigateMonth('next')} className="p-2 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer">
+              <button onClick={() => handleNavigateMonth('next')} className="p-2 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer">
                 <span className="material-symbols-outlined text-gray-600 font-bold">chevron_right</span>
               </button>
             </div>
@@ -188,28 +189,23 @@ export default function HeaderFiltersDateRange({ startDate, endDate, onStartDate
             </div>
 
             <div className="grid grid-cols-7 gap-1">
-              {getDaysInMonth(currentDate).map((date, index) => {
-                const isPastOrDisabled = date ? isDateDisabled(date, startDate) : true
-                return (
-                  <button
-                    type="button"
-                    key={index}
-                    onClick={() => date && !isPastOrDisabled && handleDateSelect(date)}
-                    disabled={!date || isPastOrDisabled}
-                    className={`h-10 rounded-lg text-sm font-bold transition-colors
-                      ${!date ? 'invisible' : ''}
-                      ${isPastOrDisabled ? 'text-gray-300 cursor-not-allowed bg-gray-50' : 'hover:bg-blue-200 focus:bg-blue-100 cursor-pointer'}
-                      ${date && isSameDate(formatAPIDate(date), endDate || '') ? 'bg-blue-500 text-white hover:bg-blue-600' : !isPastOrDisabled ? 'text-gray-900' : ''}
-                      ${date && isToday(date) && !isPastOrDisabled ? 'ring-2 ring-blue-300' : ''}`}
-                  >
-                    {date?.getDate()}
-                  </button>
-                )
-              })}
+              {getDaysInMonth(currentDate).map((date, index) => (
+                <button
+                  key={index}
+                  onClick={() => date && handleDateSelect(date)}
+                  disabled={!date}
+                  className={`h-10 rounded-lg text-sm font-bold transition-colors cursor-pointer
+                    ${!date ? 'invisible' : 'hover:bg-blue-200 focus:bg-blue-100'}
+                    ${date && isSameDate(formatAPIDate(date), endDate || '') ? 'bg-blue-500 text-white hover:bg-blue-600' : 'text-gray-900'}
+                    ${date && isToday(date) ? 'ring-2 ring-blue-300' : ''}`}
+                >
+                  {date?.getDate()}
+                </button>
+              ))}
             </div>
 
             <div className="mt-4 pt-3 border-t border-gray-100">
-              <button type="button" onClick={() => handleDateSelect(new Date())} className="w-full py-2 text-sm bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold rounded-lg transition-colors border border-blue-200 cursor-pointer">
+              <button onClick={() => handleDateSelect(new Date())} className="w-full py-2 text-sm bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold rounded-lg transition-colors border border-blue-200 cursor-pointer">
                 วันนี้
               </button>
             </div>
