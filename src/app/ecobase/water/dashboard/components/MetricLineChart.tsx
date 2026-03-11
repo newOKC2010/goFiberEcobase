@@ -140,7 +140,8 @@ export default function MetricLineChart({ data, metricKey, title, unit, color, i
           {/* Points */}
           {points.map((point, index) => {
             const monthNum = typeof data[index]?.month === 'number' ? data[index].month - 1 : 0;
-            const label = `${MONTH_NAMES[monthNum]} ${data[index]?.year ?? ''}`;
+            const yearBE = data[index]?.year ? data[index].year + 543 : '';
+            const label = `${MONTH_NAMES[monthNum]} ${yearBE}`;
             return (
               <g key={index}>
                 <circle cx={point.x} cy={point.y} r="10"
@@ -165,13 +166,14 @@ export default function MetricLineChart({ data, metricKey, title, unit, color, i
         <div className="flex mt-2" style={{ minWidth: `${Math.max(600, data.length * 80)}px` }}>
           {data.map((item, index) => {
             const monthNum = typeof item.month === 'number' ? item.month - 1 : 0;
+            const yearBE = item.year ? item.year + 543 : '';
             return (
               <div key={index} className="flex-1 text-center min-w-[60px]">
                 <div className="text-[11px] text-gray-500 font-bold">
                   {MONTH_NAMES[monthNum]}
                 </div>
                 <div className="text-[10px] text-gray-400 font-bold">
-                  {item.year}
+                  {yearBE}
                 </div>
               </div>
             );
