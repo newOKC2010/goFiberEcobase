@@ -11,5 +11,6 @@ export const API_ENDPOINTS = {
     AVERAGE: '/dashboard-water/average',
     SUM: '/dashboard-water/sum',
     STATUS: '/dashboard-water/status',
+    DAILY: '/dashboard-water/daily',
   },
 }

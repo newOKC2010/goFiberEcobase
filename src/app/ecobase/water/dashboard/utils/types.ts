@@ -61,3 +61,27 @@ export interface StatusResponse {
   message: string;
   data?: StatusPercentageData;
 }
+
+export interface DailyData {
+  year: number;
+  month: number;
+  day: number;
+  electricity_usage_sum: number | null;
+  water_usage_sum: number | null;
+  wastewater_inflow_sum: number | null;
+  wastewater_outflow_sum: number | null;
+  chemical_usage_sum: number | null;
+  sludge_removal_sum: number | null;
+  treatment_system_status_name: string | null;
+  water_pump_status_name: string | null;
+  aerator_status_name: string | null;
+  wastewater_mixer_status_name: string | null;
+  chemical_mixer_status_name: string | null;
+  sludge_pump_status_name: string | null;
+}
+
+export interface DailyResponse {
+  success: boolean;
+  message: string;
+  data?: DailyData[];
+}

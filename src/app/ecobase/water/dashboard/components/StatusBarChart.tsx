@@ -6,6 +6,8 @@ import { StatusPercentageData, StatusCount } from '@/app/ecobase/water/dashboard
 interface StatusBarChartProps {
   data: StatusPercentageData | null;
   loading: boolean;
+  onCardClick?: (equipmentKey: keyof StatusPercentageData, equipmentLabel: string) => void;
+  onBarClick?: (equipmentKey: keyof StatusPercentageData, equipmentLabel: string, statusKey: keyof StatusCount, statusLabel: string) => void;
 }
 
 const STATUS_ITEMS = [
@@ -34,9 +36,9 @@ const PB = 30;
 const CW = SVG_W - PL - PR;
 const CH = SVG_H - PT - PB;
 const NUM_BARS = STATUS_COLORS.length;
-const BAR_W = Math.floor(CW / NUM_BARS) - 10;
+const BAR_W = Math.floor(CW / NUM_BARS) - 4;
 
-const MiniBarChart = ({ statusData, maxValue }: { statusData: StatusCount; maxValue: number }) => {
+const MiniBarChart = ({ statusData, maxValue, onBarClick }: { statusData: StatusCount; maxValue: number; onBarClick?: (statusKey: keyof StatusCount, statusLabel: string) => void }) => {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const max = Math.max(maxValue, 1);
   const total = STATUS_COLORS.reduce((sum, s) => sum + (statusData[s.key] || 0), 0);
@@ -61,6 +63,7 @@ const MiniBarChart = ({ statusData, maxValue }: { statusData: StatusCount; maxVa
               className="cursor-pointer transition-opacity duration-150"
               onMouseEnter={() => setHoveredIdx(i)}
               onMouseLeave={() => setHoveredIdx(null)}
+              onClick={(e) => { e.stopPropagation(); onBarClick?.(status.key, status.label); }}
             />
             {isHovered && val > 0 && (
               <g style={{ pointerEvents: 'none' }}>
@@ -93,7 +96,7 @@ const MiniBarChart = ({ statusData, maxValue }: { statusData: StatusCount; maxVa
   );
 };
 
-export default function StatusBarChart({ data, loading }: StatusBarChartProps) {
+export default function StatusBarChart({ data, loading, onCardClick, onBarClick }: StatusBarChartProps) {
   if (loading) {
     return (
       <div className="bg-white/60 backdrop-blur-xl rounded-2xl p-8 flex flex-col items-center justify-center gap-3">
@@ -128,7 +131,8 @@ export default function StatusBarChart({ data, loading }: StatusBarChartProps) {
         return (
           <div
             key={item.key}
-            className="bg-white rounded-2xl p-4 border border-gray-200 shadow-sm hover:shadow-md transition-shadow"
+            className="bg-white rounded-2xl p-4 border border-gray-200 shadow-sm hover:shadow-md transition-all cursor-pointer"
+            onClick={() => onCardClick?.(item.key, item.label)}
           >
             <div className="flex items-center gap-2 mb-3">
               <span
@@ -143,7 +147,11 @@ export default function StatusBarChart({ data, loading }: StatusBarChartProps) {
               </span>
               <p className="text-sm font-bold text-gray-700">{item.label}</p>
             </div>
-            <MiniBarChart statusData={statusData} maxValue={globalMax} />
+            <MiniBarChart 
+              statusData={statusData} 
+              maxValue={globalMax}
+              onBarClick={(statusKey, statusLabel) => onBarClick?.(item.key, item.label, statusKey, statusLabel)}
+            />
           </div>
         );
       })}

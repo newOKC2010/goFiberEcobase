@@ -12,6 +12,7 @@ interface MetricLineChartProps {
   icon: string;
   strokeColor: string;
   fillColor: string;
+  onPointClick?: (year: number, month: number) => void;
 }
 
 const MONTH_NAMES = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
@@ -23,7 +24,7 @@ interface TooltipState {
   label: string;
 }
 
-export default function MetricLineChart({ data, metricKey, title, unit, color, icon, strokeColor, fillColor }: MetricLineChartProps) {
+export default function MetricLineChart({ data, metricKey, title, unit, color, icon, strokeColor, fillColor, onPointClick }: MetricLineChartProps) {
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
   const [hoveredPoint, setHoveredPoint] = useState<number | null>(null);
   if (!data || data.length === 0) {
@@ -152,6 +153,7 @@ export default function MetricLineChart({ data, metricKey, title, unit, color, i
                     setHoveredPoint(index);
                   }}
                   onMouseLeave={() => { setTooltip(null); setHoveredPoint(null); }}
+                  onClick={() => onPointClick?.(data[index].year, data[index].month)}
                 />
                 <circle cx={point.x} cy={point.y} r={hoveredPoint === index ? 5 : 3}
                   fill={strokeColor} stroke="white" strokeWidth="1.5"

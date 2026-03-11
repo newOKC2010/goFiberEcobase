@@ -8,8 +8,10 @@ import AverageCards from '@/app/ecobase/water/dashboard/components/AverageCards'
 import LoadingCards from '@/app/ecobase/water/dashboard/components/LoadingCards';
 import MetricChartsGrid from '@/app/ecobase/water/dashboard/components/MetricChartsGrid';
 import StatusBarChart from '@/app/ecobase/water/dashboard/components/StatusBarChart';
+import DailyDetailModal from '@/app/ecobase/water/dashboard/components/DailyDetailModal';
+import StatusDailyModal from '@/app/ecobase/water/dashboard/components/StatusDailyModal';
 import { getAverageData, getSumData, getStatusData } from '@/app/ecobase/water/dashboard/service/servicesDashBoardWater';
-import { AverageData, MonthlySumData, StatusPercentageData } from '@/app/ecobase/water/dashboard/utils/types';
+import { AverageData, MonthlySumData, StatusPercentageData, DailyData } from '@/app/ecobase/water/dashboard/utils/types';
 import { validateSearchFilters } from '@/app/ecobase/water/dashboard/handler/handlerValidation';
 
 export default function WaterDashboardPage() {
@@ -26,6 +28,52 @@ export default function WaterDashboardPage() {
   const [loadingSum, setLoadingSum] = useState(true);
   const [loadingStatus, setLoadingStatus] = useState(true);
   const [hasSearched, setHasSearched] = useState(false);
+
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalYear, setModalYear] = useState(0);
+  const [modalMonth, setModalMonth] = useState(0);
+  const [modalMetricKey, setModalMetricKey] = useState<keyof MonthlySumData>('electricity_usage_sum');
+  const [modalMetricTitle, setModalMetricTitle] = useState('');
+  const [modalUnit, setModalUnit] = useState('');
+  const [modalStrokeColor, setModalStrokeColor] = useState('');
+
+  const [statusModalOpen, setStatusModalOpen] = useState(false);
+  const [statusEquipmentLabel, setStatusEquipmentLabel] = useState('');
+  const [statusFieldKey, setStatusFieldKey] = useState<keyof DailyData>('treatment_system_status_name');
+  const [statusFilter, setStatusFilter] = useState<string | undefined>(undefined);
+
+  const EQUIPMENT_STATUS_MAP: Record<string, keyof DailyData> = {
+    'treatment_system': 'treatment_system_status_name',
+    'water_pump': 'water_pump_status_name',
+    'aerator': 'aerator_status_name',
+    'wastewater_mixer': 'wastewater_mixer_status_name',
+    'chemical_mixer': 'chemical_mixer_status_name',
+    'sludge_pump': 'sludge_pump_status_name',
+  };
+
+  const handlePointClick = (year: number, month: number, metricKey: keyof MonthlySumData, metricTitle: string, unit: string, strokeColor: string) => {
+    setModalYear(year);
+    setModalMonth(month);
+    setModalMetricKey(metricKey);
+    setModalMetricTitle(metricTitle);
+    setModalUnit(unit);
+    setModalStrokeColor(strokeColor);
+    setModalOpen(true);
+  };
+
+  const handleStatusCardClick = (equipmentKey: keyof StatusPercentageData, equipmentLabel: string) => {
+    setStatusEquipmentLabel(equipmentLabel);
+    setStatusFieldKey(EQUIPMENT_STATUS_MAP[equipmentKey]);
+    setStatusFilter(undefined);
+    setStatusModalOpen(true);
+  };
+
+  const handleStatusBarClick = (equipmentKey: keyof StatusPercentageData, equipmentLabel: string, statusKey: string, statusLabel: string) => {
+    setStatusEquipmentLabel(equipmentLabel);
+    setStatusFieldKey(EQUIPMENT_STATUS_MAP[equipmentKey]);
+    setStatusFilter(statusLabel);
+    setStatusModalOpen(true);
+  };
 
   const fetchData = async (skipValidation = false) => {
     try {
@@ -174,15 +222,42 @@ export default function WaterDashboardPage() {
         {/* Section 2: ผลรวม */}
         <div className="animate-fade-in delay-200">
           <SectionHeader icon="bar_chart" title="ผลรวมรายเดือน" iconColor="text-teal-500" />
-          {loadingSum ? <LoadingCards /> : <MetricChartsGrid data={sumData} />}
+          {loadingSum ? <LoadingCards /> : <MetricChartsGrid data={sumData} onPointClick={handlePointClick} />}
         </div>
 
         {/* Section 3: สถานะอุปกรณ์ */}
         <div className="animate-fade-in delay-300">
           <SectionHeader icon="settings" title="สถานะอุปกรณ์" iconColor="text-cyan-500" />
-          <StatusBarChart data={statusData} loading={loadingStatus} />
+          <StatusBarChart data={statusData} loading={loadingStatus} onCardClick={handleStatusCardClick} onBarClick={handleStatusBarClick} />
         </div>
       </div>
+
+      <DailyDetailModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        year={modalYear}
+        month={modalMonth}
+        metricKey={modalMetricKey}
+        metricTitle={modalMetricTitle}
+        unit={modalUnit}
+        strokeColor={modalStrokeColor}
+        startDate={startDate}
+        endDate={endDate}
+        startTime={startTime}
+        endTime={endTime}
+      />
+
+      <StatusDailyModal
+        isOpen={statusModalOpen}
+        onClose={() => setStatusModalOpen(false)}
+        equipmentLabel={statusEquipmentLabel}
+        statusFieldKey={statusFieldKey}
+        statusFilter={statusFilter}
+        startDate={startDate}
+        endDate={endDate}
+        startTime={startTime}
+        endTime={endTime}
+      />
     </div>
   );
 }

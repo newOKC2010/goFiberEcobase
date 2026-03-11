@@ -8,6 +8,7 @@ interface ModalProps {
   icon?: ReactNode;
   showCloseButton?: boolean;
   contentClassName?: string;
+  wrapperClassName?: string;
 }
 
 export const Modal = ({
@@ -17,7 +18,8 @@ export const Modal = ({
   children,
   icon,
   showCloseButton = true,
-  contentClassName = ''
+  contentClassName = '',
+  wrapperClassName = 'max-w-md'
 }: ModalProps) => {
   const [isClosing, setIsClosing] = useState(false);
   const [shouldRender, setShouldRender] = useState(false);
@@ -48,7 +50,7 @@ export const Modal = ({
 
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className={`w-full max-w-md ${
+      <div className={`w-full ${wrapperClassName} ${
         isClosing ? 'animate-slide-down' : 'animate-slide-up'
       }`}>
         <div className={`bg-white rounded-2xl shadow-2xl p-6 sm:p-8 relative ${contentClassName}`}>
