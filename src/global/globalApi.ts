@@ -13,4 +13,7 @@ export const API_ENDPOINTS = {
     STATUS: '/dashboard-water/status',
     DAILY: '/dashboard-water/daily',
   },
+  WATER_MANAGE: {
+    VIEWS: '/ecobase-water/views',
+  },
 }

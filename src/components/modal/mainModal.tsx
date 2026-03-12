@@ -3,7 +3,7 @@ import { ReactNode, useState, useEffect } from 'react';
 interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
-  title: string;
+  title: ReactNode;
   children: ReactNode;
   icon?: ReactNode;
   showCloseButton?: boolean;
