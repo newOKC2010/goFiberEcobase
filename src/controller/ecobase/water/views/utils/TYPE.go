@@ -4,7 +4,7 @@ import "time"
 
 type EcobaseData struct {
 	ID                    int       `json:"id"`
-	CheckedBy             int       `json:"checked_by"`
+	CheckedBy             string    `json:"checked_by"`
 	CheckedDate           string    `json:"checked_date"`
 	CheckedTime           string    `json:"checked_time"`
 	ElectricityUsage      *float64  `json:"electricity_usage"`

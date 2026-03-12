@@ -29,7 +29,6 @@ func GetEcobaseViews(db *bun.DB) fiber.Handler {
 			})
 		}
 
-		handlerWater.SetDefaultDateIfNeeded(&query)
 		handlerWater.SetDefaultPagination(&query)
 
 		if err := handlerWater.ValidateDateRange(query); err != nil {

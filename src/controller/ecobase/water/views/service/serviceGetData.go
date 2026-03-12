@@ -15,29 +15,30 @@ func GetEcobaseDataByUser(db *bun.DB, userID int, startDate, endDate, startTime,
 
 	query := db.NewSelect().
 		Model(&records).
+		Relation("User").
 		Relation("TreatmentSystemStatus").
 		Relation("WaterPumpStatus").
 		Relation("AeratorStatus").
 		Relation("WastewaterMixerStatus").
 		Relation("ChemicalMixerStatus").
 		Relation("SludgePumpStatus").
-		Where("checked_by = ?", userID).
-		Where("deleted_at IS NULL")
+		Where("me.checked_by = ?", userID).
+		Where("me.deleted_at IS NULL")
 
 	if startDate != "" && endDate != "" {
-		query = query.Where("checked_date BETWEEN ? AND ?", startDate, endDate)
+		query = query.Where("me.checked_date BETWEEN ? AND ?", startDate, endDate)
 	} else if startDate != "" {
-		query = query.Where("checked_date >= ?", startDate)
+		query = query.Where("me.checked_date >= ?", startDate)
 	} else if endDate != "" {
-		query = query.Where("checked_date <= ?", endDate)
+		query = query.Where("me.checked_date <= ?", endDate)
 	}
 
 	if startTime != "" && endTime != "" {
-		query = query.Where("checked_time BETWEEN ? AND ?", startTime, endTime)
+		query = query.Where("me.checked_time BETWEEN ? AND ?", startTime, endTime)
 	} else if startTime != "" {
-		query = query.Where("checked_time >= ?", startTime)
+		query = query.Where("me.checked_time >= ?", startTime)
 	} else if endTime != "" {
-		query = query.Where("checked_time <= ?", endTime)
+		query = query.Where("me.checked_time <= ?", endTime)
 	}
 
 	total, err := query.Count(ctx)
@@ -50,7 +51,7 @@ func GetEcobaseDataByUser(db *bun.DB, userID int, startDate, endDate, startTime,
 		query = query.Offset(offset).Limit(limit)
 	}
 
-	err = query.Order("checked_date ASC").Order("checked_time ASC").Scan(ctx)
+	err = query.Order("me.checked_date DESC").Order("me.checked_time DESC").Scan(ctx)
 	if err != nil {
 		return nil, 0, err
 	}
@@ -64,28 +65,29 @@ func GetAllEcobaseData(db *bun.DB, startDate, endDate, startTime, endTime string
 
 	query := db.NewSelect().
 		Model(&records).
+		Relation("User").
 		Relation("TreatmentSystemStatus").
 		Relation("WaterPumpStatus").
 		Relation("AeratorStatus").
 		Relation("WastewaterMixerStatus").
 		Relation("ChemicalMixerStatus").
 		Relation("SludgePumpStatus").
-		Where("deleted_at IS NULL")
+		Where("me.deleted_at IS NULL")
 
 	if startDate != "" && endDate != "" {
-		query = query.Where("checked_date BETWEEN ? AND ?", startDate, endDate)
+		query = query.Where("me.checked_date BETWEEN ? AND ?", startDate, endDate)
 	} else if startDate != "" {
-		query = query.Where("checked_date >= ?", startDate)
+		query = query.Where("me.checked_date >= ?", startDate)
 	} else if endDate != "" {
-		query = query.Where("checked_date <= ?", endDate)
+		query = query.Where("me.checked_date <= ?", endDate)
 	}
 
 	if startTime != "" && endTime != "" {
-		query = query.Where("checked_time BETWEEN ? AND ?", startTime, endTime)
+		query = query.Where("me.checked_time BETWEEN ? AND ?", startTime, endTime)
 	} else if startTime != "" {
-		query = query.Where("checked_time >= ?", startTime)
+		query = query.Where("me.checked_time >= ?", startTime)
 	} else if endTime != "" {
-		query = query.Where("checked_time <= ?", endTime)
+		query = query.Where("me.checked_time <= ?", endTime)
 	}
 
 	total, err := query.Count(ctx)
@@ -98,7 +100,7 @@ func GetAllEcobaseData(db *bun.DB, startDate, endDate, startTime, endTime string
 		query = query.Offset(offset).Limit(limit)
 	}
 
-	err = query.Order("checked_date ASC").Order("checked_time ASC").Scan(ctx)
+	err = query.Order("me.checked_date DESC").Order("me.checked_time DESC").Scan(ctx)
 	if err != nil {
 		return nil, 0, err
 	}
@@ -110,10 +112,15 @@ func convertToEcobaseData(records []modelEcobase.MainEcobase) []utilsWater.Ecoba
 	var data []utilsWater.EcobaseData
 
 	for _, record := range records {
+		checkedBy := "ไม่ทราบ"
+		if record.User != nil {
+			checkedBy = record.User.FullName
+		}
+
 		item := utilsWater.EcobaseData{
 			ID:                record.ID,
-			CheckedBy:         record.CheckedBy,
-			CheckedDate:       record.CheckedDate.Format("2006-01-02"),
+			CheckedBy:         checkedBy,
+			CheckedDate:       utilsWater.FormatThaiDate(record.CheckedDate),
 			CheckedTime:       record.CheckedTime.Format("15:04:05"),
 			ElectricityUsage:  record.ElectricityUsage,
 			WaterUsage:        record.WaterUsage,

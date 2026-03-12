@@ -30,8 +30,6 @@ func GetDashboard(db *bun.DB) fiber.Handler {
 			})
 		}
 
-		handlerDashboard.SetDefaultDateIfNeeded(&query)
-
 		if err := handlerDashboard.ValidateDateRange(query); err != nil {
 			return c.Status(400).JSON(utilsDashboard.DashboardResponse{
 				Success: false,
@@ -73,8 +71,6 @@ func GetSum(db *bun.DB) fiber.Handler {
 				Message: "รูปแบบ query ไม่ถูกต้อง",
 			})
 		}
-
-		handlerDashboard.SetDefaultYearIfNeeded(&query)
 
 		if err := handlerDashboard.ValidateDateRange(query); err != nil {
 			return c.Status(400).JSON(utilsDashboard.SumResponse{
@@ -159,8 +155,6 @@ func GetStatus(db *bun.DB) fiber.Handler {
 				Message: "รูปแบบ query ไม่ถูกต้อง",
 			})
 		}
-
-		handlerDashboard.SetDefaultDateIfNeeded(&query)
 
 		if err := handlerDashboard.ValidateDateRange(query); err != nil {
 			return c.Status(400).JSON(utilsDashboard.StatusResponse{

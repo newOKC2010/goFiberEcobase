@@ -40,12 +40,13 @@ type MainEcobase struct {
 	UpdatedAt               time.Time  `bun:"updated_at,nullzero,default:current_timestamp"` // วันที่แก้ไขล่าสุด
 	DeletedAt               *time.Time `bun:"deleted_at"`                                    // วันที่ลบข้อมูล (soft delete)
 
-	TreatmentSystemStatus *EcobaseStatus `bun:"rel:belongs-to,join:treatment_system_status_id=status_id"` // สถานะระบบบำบัดน้ำเสีย
-	WaterPumpStatus       *EcobaseStatus `bun:"rel:belongs-to,join:water_pump_status_id=status_id"`       // สถานะปั๊มน้ำ
-	AeratorStatus         *EcobaseStatus `bun:"rel:belongs-to,join:aerator_status_id=status_id"`          // สถานะเครื่องเติมอากาศ
-	WastewaterMixerStatus *EcobaseStatus `bun:"rel:belongs-to,join:wastewater_mixer_status_id=status_id"` // สถานะเครื่องกวนน้ำเสีย
-	ChemicalMixerStatus   *EcobaseStatus `bun:"rel:belongs-to,join:chemical_mixer_status_id=status_id"`   // สถานะเครื่องกวนสารเคมี
-	SludgePumpStatus      *EcobaseStatus `bun:"rel:belongs-to,join:sludge_pump_status_id=status_id"`      // สถานะปั๊มสูบตะกอน
+	User                  *modelAuth.UserEcobase `bun:"rel:belongs-to,join:checked_by=id"`                        // ผู้บันทึกข้อมูล
+	TreatmentSystemStatus *EcobaseStatus         `bun:"rel:belongs-to,join:treatment_system_status_id=status_id"` // สถานะระบบบำบัดน้ำเสีย
+	WaterPumpStatus       *EcobaseStatus         `bun:"rel:belongs-to,join:water_pump_status_id=status_id"`       // สถานะปั๊มน้ำ
+	AeratorStatus         *EcobaseStatus         `bun:"rel:belongs-to,join:aerator_status_id=status_id"`          // สถานะเครื่องเติมอากาศ
+	WastewaterMixerStatus *EcobaseStatus         `bun:"rel:belongs-to,join:wastewater_mixer_status_id=status_id"` // สถานะเครื่องกวนน้ำเสีย
+	ChemicalMixerStatus   *EcobaseStatus         `bun:"rel:belongs-to,join:chemical_mixer_status_id=status_id"`   // สถานะเครื่องกวนสารเคมี
+	SludgePumpStatus      *EcobaseStatus         `bun:"rel:belongs-to,join:sludge_pump_status_id=status_id"`      // สถานะปั๊มสูบตะกอน
 }
 
 // Waste models
