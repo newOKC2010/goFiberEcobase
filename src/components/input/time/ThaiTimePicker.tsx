@@ -83,23 +83,23 @@ export default function ThaiTimePicker({
         </span>
       </button>
 
-      {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
+      {error && <p className="text-red-500 text-xs font-bold mt-1">{error}</p>}
 
       {isOpen && (
-        <div className={`absolute ${inModal ? 'z-[9999]' : 'z-[9999]'} mt-1 left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-xl min-w-[300px]`}>
-          <div className="p-6">
-            <div className="flex gap-6 items-center justify-center">
+        <div className={`absolute z-[9999] mt-1 left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-xl ${inModal ? 'min-w-[200px]' : 'min-w-[300px]'}`}>
+          <div className={inModal ? 'p-3' : 'p-6'}>
+            <div className={`flex items-center justify-center ${inModal ? 'gap-3' : 'gap-6'}`}>
               <div className="flex-1">
-                <label className="block text-sm font-bold text-gray-700 mb-3 text-center">
+                <label className={`block font-bold text-gray-700 text-center ${inModal ? 'text-xs mb-1' : 'text-sm mb-3'}`}>
                   ชั่วโมง
                 </label>
-                <div className="max-h-64 overflow-y-auto border-2 border-gray-200 rounded-xl">
+                <div className={`overflow-y-auto border-2 border-gray-200 rounded-xl ${inModal ? 'max-h-36' : 'max-h-64'}`}>
                   {hours.map((h) => (
                     <button
                       key={h}
                       type="button"
                       onClick={() => handleHourChange(h)}
-                      className={`w-full px-4 py-3 text-base font-bold text-center hover:bg-blue-50 transition-colors ${
+                      className={`w-full font-bold text-center hover:bg-blue-50 transition-colors ${inModal ? 'px-2 py-1 text-xs' : 'px-3 py-1.5 text-sm'} ${
                         hour === h ? 'bg-blue-500 text-white hover:bg-blue-600' : 'text-gray-700'
                       }`}
                     >
@@ -109,19 +109,19 @@ export default function ThaiTimePicker({
                 </div>
               </div>
 
-              <div className="text-3xl font-bold text-gray-400 mt-8">:</div>
+              <div className={`font-bold text-gray-400 ${inModal ? 'text-xl mt-5' : 'text-3xl mt-8'}`}>:</div>
 
               <div className="flex-1">
-                <label className="block text-sm font-bold text-gray-700 mb-3 text-center">
+                <label className={`block font-bold text-gray-700 text-center ${inModal ? 'text-xs mb-1' : 'text-sm mb-3'}`}>
                   นาที
                 </label>
-                <div className="max-h-64 overflow-y-auto border-2 border-gray-200 rounded-xl">
+                <div className={`overflow-y-auto border-2 border-gray-200 rounded-xl ${inModal ? 'max-h-36' : 'max-h-64'}`}>
                   {minutes.map((m) => (
                     <button
                       key={m}
                       type="button"
                       onClick={() => handleMinuteChange(m)}
-                      className={`w-full px-4 py-3 text-base font-bold text-center hover:bg-blue-50 transition-colors ${
+                      className={`w-full font-bold text-center hover:bg-blue-50 transition-colors ${inModal ? 'px-2 py-1 text-xs' : 'px-3 py-1.5 text-sm'} ${
                         minute === m ? 'bg-blue-500 text-white hover:bg-blue-600' : 'text-gray-700'
                       }`}
                     >
@@ -132,11 +132,11 @@ export default function ThaiTimePicker({
               </div>
             </div>
 
-            <div className="mt-6 flex justify-end gap-3">
+            <div className={`flex justify-end gap-2 ${inModal ? 'mt-3' : 'mt-6'}`}>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="px-6 py-2.5 text-sm font-bold text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
+                className={`font-bold text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors ${inModal ? 'px-3 py-1.5 text-xs' : 'px-6 py-2.5 text-sm'}`}
               >
                 ปิด
               </button>
@@ -146,7 +146,7 @@ export default function ThaiTimePicker({
                   onChange(`${hour}:${minute}`);
                   setIsOpen(false);
                 }}
-                className="px-6 py-2.5 text-sm font-bold text-white bg-blue-500 rounded-lg hover:bg-blue-600 transition-colors"
+                className={`font-bold text-white bg-blue-500 rounded-lg hover:bg-blue-600 transition-colors ${inModal ? 'px-3 py-1.5 text-xs' : 'px-6 py-2.5 text-sm'}`}
               >
                 ตกลง
               </button>

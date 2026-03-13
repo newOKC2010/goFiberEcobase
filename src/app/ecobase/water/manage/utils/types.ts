@@ -21,6 +21,31 @@ export interface EcobaseData {
   updated_at: string;
 }
 
+export interface AddRequest {
+  checked_date: string;
+  checked_time: string;
+  electricity_usage?: number | null;
+  water_usage?: number | null;
+  wastewater_inflow?: number | null;
+  wastewater_outflow?: number | null;
+  chemical_usage?: number | null;
+  treatment_system_status_id?: number | null;
+  water_pump_status_id?: number | null;
+  aerator_status_id?: number | null;
+  wastewater_mixer_status_id?: number | null;
+  chemical_mixer_status_id?: number | null;
+  sludge_pump_status_id?: number | null;
+  ph_value?: number | null;
+  sludge_removal?: number | null;
+  residual_chlorine?: number | null;
+}
+
+export interface AddResponse {
+  success: boolean;
+  message: string;
+  id?: number;
+}
+
 export interface ViewsQuery {
   start_date?: string;
   end_date?: string;

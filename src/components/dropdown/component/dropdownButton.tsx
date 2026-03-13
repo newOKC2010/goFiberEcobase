@@ -29,9 +29,14 @@ export default function DropdownButton({
       style={getMobileTouchStyles()}
     >
       <div className="flex items-center justify-between">
-        <span className={`font-bold ${selectedOption ? (selectedOption.color || "text-gray-900") : "text-gray-500"}`}>
-          {selectedOption ? selectedOption.label : placeholder}
-        </span>
+        <div className="flex items-center gap-2">
+          {selectedOption?.color && (
+            <span className={`w-3 h-3 rounded-full ${selectedOption.color}`}></span>
+          )}
+          <span className={`font-bold ${selectedOption ? "text-gray-900" : "text-gray-500"}`}>
+            {selectedOption ? selectedOption.label : placeholder}
+          </span>
+        </div>
         <svg
           className={`w-5 h-5 text-gray-400 transition-transform duration-200 ${
             isOpen ? 'transform rotate-180' : ''

@@ -13,6 +13,7 @@ interface WaterManageTableSectionProps {
   pagination: PaginationData;
   onLimitChange: (limit: number) => void;
   onPageChange: (page: number) => void;
+  onAdd?: () => void;
 }
 
 export default function WaterManageTableSection({
@@ -24,11 +25,23 @@ export default function WaterManageTableSection({
   pagination,
   onLimitChange,
   onPageChange,
+  onAdd,
 }: WaterManageTableSectionProps) {
   return (
     <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-      <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
-        <p className="font-bold text-gray-700 text-sm">รายการข้อมูลน้ำ</p>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-4 py-3 border-b border-gray-100">
+        <div className="flex items-center gap-3">
+          <p className="font-bold text-gray-700 text-sm">รายการข้อมูลน้ำ</p>
+          {onAdd && (
+            <button
+              onClick={onAdd}
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold rounded-lg transition-colors cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-base" style={{ fontVariationSettings: "'wght' 700" }}>add</span>
+              เพิ่มข้อมูล
+            </button>
+          )}
+        </div>
         <div className="flex items-center gap-2">
           <span className="font-bold text-gray-500 text-xs">แสดงต่อหน้า</span>
           <Dropdown

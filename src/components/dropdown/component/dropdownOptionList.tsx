@@ -31,12 +31,15 @@ export default function OptionsList({
             className={`w-full px-4 py-3 text-left hover:bg-blue-100 focus:bg-blue-100 active:bg-blue-200
                        focus:outline-none transition-colors duration-150 font-bold cursor-pointer
                        touch-manipulation select-none
-                       ${selectedValue === option.value ? 'bg-blue-200 text-blue-900' : option.color || 'text-gray-900'}
+                       ${selectedValue === option.value ? 'bg-blue-200 text-blue-900' : 'text-gray-900'}
                        ${index === filteredOptions.length - 1 ? '' : 'border-b border-gray-100'}`}
             style={getMobileTouchStyles()}
           >
-            <div className="break-words leading-relaxed">
-              {option.label}
+            <div className="flex items-center gap-2 break-words leading-relaxed">
+              {option.color && (
+                <span className={`w-3 h-3 rounded-full flex-shrink-0 ${option.color}`}></span>
+              )}
+              <span>{option.label}</span>
             </div>
           </button>
         ))

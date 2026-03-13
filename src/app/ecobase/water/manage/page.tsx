@@ -11,6 +11,9 @@ import { EcobaseData } from '@/app/ecobase/water/manage/utils/types';
 import { validateSearchFilters } from '@/app/ecobase/water/manage/handler/handlerValidation';
 import { useWaterManageColumns } from '@/app/ecobase/water/manage/hooks/useWaterManageColumns';
 import { checkAuth, UserStaffInfo } from '@/global/globalAuth';
+import WaterAddModal from '@/app/ecobase/water/manage/components/add/WaterAddModal';
+import { addWaterData } from '@/app/ecobase/water/manage/service/add/servicesWaterManageAdd';
+import { AddRequest } from '@/app/ecobase/water/manage/utils/types';
 
 const LIMIT_OPTIONS: { value: string; label: string }[] = [
   { value: '5', label: '5 แถว' },
@@ -33,6 +36,8 @@ export default function WaterManageViewsPage() {
 
   const [viewItem, setViewItem] = useState<EcobaseData | null>(null);
   const [viewOpen, setViewOpen] = useState(false);
+  const [addOpen, setAddOpen] = useState(false);
+  const [addLoading, setAddLoading] = useState(false);
   const [user, setUser] = useState<UserStaffInfo | null>(null);
 
   type FilterOverride = { startDate?: string; endDate?: string; startTime?: string; endTime?: string };
@@ -105,6 +110,21 @@ export default function WaterManageViewsPage() {
     setViewOpen(true);
   };
 
+  const handleAddSubmit = async (data: AddRequest) => {
+    setAddLoading(true);
+    try {
+      await addWaterData(data);
+      showAlert('บันทึกข้อมูลสำเร็จ', 'เพิ่มข้อมูลน้ำเรียบร้อยแล้ว', 'success');
+      setAddOpen(false);
+      fetchData(1); // กลับไป page 1 หลัง submit สำเร็จ
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'เกิดข้อผิดพลาด';
+      showAlert('บันทึกไม่สำเร็จ', msg, 'error');
+    } finally {
+      setAddLoading(false);
+    }
+  };
+
   const columns = useWaterManageColumns(handleViewItem, user?.role);
 
   useEffect(() => {
@@ -145,8 +165,16 @@ export default function WaterManageViewsPage() {
           pagination={pagination}
           onLimitChange={handleLimitChange}
           onPageChange={(page) => fetchData(page, undefined, undefined, true)}
+          onAdd={() => setAddOpen(true)}
         />
       </div>
+
+      <WaterAddModal
+        isOpen={addOpen}
+        onClose={() => setAddOpen(false)}
+        onSubmit={handleAddSubmit}
+        loading={addLoading}
+      />
 
       <ViewDetailModal
         isOpen={viewOpen}
