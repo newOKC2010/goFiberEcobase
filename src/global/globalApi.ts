@@ -16,5 +16,6 @@ export const API_ENDPOINTS = {
   WATER_MANAGE: {
     VIEWS: '/ecobase-water/views',
     ADD: '/ecobase-water/add',
+    UPDATE: '/ecobase-water/update',
   },
 }

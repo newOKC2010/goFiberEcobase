@@ -6,14 +6,16 @@ import { PaginationData } from '@/components/pagination/handler/handlerPaginatio
 import WaterManageHeader from '@/app/ecobase/water/manage/components/WaterManageHeader';
 import WaterManageTableSection from '@/app/ecobase/water/manage/components/WaterManageTableSection';
 import ViewDetailModal from '@/app/ecobase/water/manage/components/views/ViewDetailModal';
-import { getWaterViewsData } from '@/app/ecobase/water/manage/service/views/servicesWaterManage';
+import { getWaterViewsData } from '@/app/ecobase/water/manage/service/servicesWaterManageViews';
 import { EcobaseData } from '@/app/ecobase/water/manage/utils/types';
 import { validateSearchFilters } from '@/app/ecobase/water/manage/handler/handlerValidation';
 import { useWaterManageColumns } from '@/app/ecobase/water/manage/hooks/useWaterManageColumns';
 import { checkAuth, UserStaffInfo } from '@/global/globalAuth';
 import WaterAddModal from '@/app/ecobase/water/manage/components/add/WaterAddModal';
-import { addWaterData } from '@/app/ecobase/water/manage/service/add/servicesWaterManageAdd';
-import { AddRequest } from '@/app/ecobase/water/manage/utils/types';
+import { addWaterData } from '@/app/ecobase/water/manage/service/servicesWaterManageAdd';
+import { AddRequest, UpdateRequest } from '@/app/ecobase/water/manage/utils/types';
+import WaterUpdateModal from '@/app/ecobase/water/manage/components/update/WaterUpdateModal';
+import { updateWaterData } from '@/app/ecobase/water/manage/service/servicesWaterManageUpdate';
 
 const LIMIT_OPTIONS: { value: string; label: string }[] = [
   { value: '5', label: '5 แถว' },
@@ -38,6 +40,9 @@ export default function WaterManageViewsPage() {
   const [viewOpen, setViewOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
   const [addLoading, setAddLoading] = useState(false);
+  const [updateItem, setUpdateItem] = useState<EcobaseData | null>(null);
+  const [updateOpen, setUpdateOpen] = useState(false);
+  const [updateLoading, setUpdateLoading] = useState(false);
   const [user, setUser] = useState<UserStaffInfo | null>(null);
 
   type FilterOverride = { startDate?: string; endDate?: string; startTime?: string; endTime?: string };
@@ -110,6 +115,26 @@ export default function WaterManageViewsPage() {
     setViewOpen(true);
   };
 
+  const handleUpdateItem = (item: EcobaseData) => {
+    setUpdateItem(item);
+    setUpdateOpen(true);
+  };
+
+  const handleUpdateSubmit = async (req: UpdateRequest) => {
+    setUpdateLoading(true);
+    try {
+      await updateWaterData(req);
+      showAlert('แก้ไขข้อมูลสำเร็จ', 'อัปเดตข้อมูลน้ำเรียบร้อยแล้ว', 'success');
+      setUpdateOpen(false);
+      fetchData(pagination.current_page, undefined, undefined, true);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'เกิดข้อผิดพลาด';
+      showAlert('แก้ไขไม่สำเร็จ', msg, 'error');
+    } finally {
+      setUpdateLoading(false);
+    }
+  };
+
   const handleAddSubmit = async (data: AddRequest) => {
     setAddLoading(true);
     try {
@@ -125,7 +150,7 @@ export default function WaterManageViewsPage() {
     }
   };
 
-  const columns = useWaterManageColumns(handleViewItem, user?.role);
+  const columns = useWaterManageColumns(handleViewItem, handleUpdateItem, user?.role);
 
   useEffect(() => {
     const getUser = async () => {
@@ -181,6 +206,16 @@ export default function WaterManageViewsPage() {
         onClose={() => setViewOpen(false)}
         data={viewItem}
       />
+
+      {updateItem && (
+        <WaterUpdateModal
+          isOpen={updateOpen}
+          onClose={() => setUpdateOpen(false)}
+          onSubmit={handleUpdateSubmit}
+          data={updateItem}
+          loading={updateLoading}
+        />
+      )}
     </div>
   );
 }
