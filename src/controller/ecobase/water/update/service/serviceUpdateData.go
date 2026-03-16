@@ -7,17 +7,17 @@ import (
 
 	"github.com/uptrace/bun"
 
-	modelEcobase "go-fiber-ecobase/src/database/models/ecobase"
 	utilsUpdate "go-fiber-ecobase/src/controller/ecobase/water/update/utils"
+	modelEcobase "go-fiber-ecobase/src/database/models/ecobase"
 )
 
 func UpdateEcobaseData(db *bun.DB, userID int, role string, req utilsUpdate.UpdateRequest) error {
 	ctx := context.Background()
 
 	existing := new(modelEcobase.MainEcobase)
-	err := db.NewSelect().Model(existing).Where("id = ?", req.ID).Scan(ctx)
+	err := db.NewSelect().Model(existing).Where("id = ?", req.ID).Where("deleted_at IS NULL").Scan(ctx)
 	if err != nil {
-		return fmt.Errorf("ไม่พบข้อมูล")
+		return fmt.Errorf("ไม่พบข้อมูลที่ต้องการแก้ไข หรือข้อมูลถูกลบไปแล้ว")
 	}
 
 	if role != "admin" && role != "super_admin" && existing.CheckedBy != userID {
