@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { showAlert } from '@/global/globalSwal';
+import { showAlert, showConfirm } from '@/global/globalSwal';
 import { PaginationData } from '@/components/pagination/handler/handlerPagination';
 import WaterManageHeader from '@/app/ecobase/water/manage/components/WaterManageHeader';
 import WaterManageTableSection from '@/app/ecobase/water/manage/components/WaterManageTableSection';
@@ -16,6 +16,7 @@ import { addWaterData } from '@/app/ecobase/water/manage/service/servicesWaterMa
 import { AddRequest, UpdateRequest } from '@/app/ecobase/water/manage/utils/types';
 import WaterUpdateModal from '@/app/ecobase/water/manage/components/update/WaterUpdateModal';
 import { updateWaterData } from '@/app/ecobase/water/manage/service/servicesWaterManageUpdate';
+import { deleteWaterData } from '@/app/ecobase/water/manage/service/servicesWaterManageDelete';
 
 const LIMIT_OPTIONS: { value: string; label: string }[] = [
   { value: '5', label: '5 แถว' },
@@ -130,8 +131,35 @@ export default function WaterManageViewsPage() {
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'เกิดข้อผิดพลาด';
       showAlert('แก้ไขไม่สำเร็จ', msg, 'error');
+      setUpdateOpen(false);
+      fetchData(pagination.current_page, undefined, undefined, true);
     } finally {
       setUpdateLoading(false);
+    }
+  };
+
+  const handleDeleteItem = async (item: EcobaseData) => {
+    const confirmed = await showConfirm(
+      `ต้องการลบข้อมูลที่บันทึกโดย "${item.checked_by}" วันที่ ${item.checked_date} เวลา ${item.checked_time} ใช่หรือไม่?`,
+      {},
+      { confirm: '#ef4444', cancel: '#6b7280' },
+      { confirm: 'ลบข้อมูล', cancel: 'ยกเลิก' }
+    );
+
+    if (!confirmed) return;
+
+    const targetPage = pagination.count === 1 && pagination.current_page > 1
+      ? pagination.current_page - 1
+      : pagination.current_page;
+
+    try {
+      await deleteWaterData(item.id);
+      showAlert('ลบข้อมูลสำเร็จ', 'ลบข้อมูลน้ำเรียบร้อยแล้ว', 'success');
+      fetchData(targetPage, undefined, undefined, true);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'เกิดข้อผิดพลาด';
+      showAlert('ลบข้อมูลไม่สำเร็จ', msg, 'error');
+      fetchData(targetPage, undefined, undefined, true);
     }
   };
 
@@ -150,7 +178,7 @@ export default function WaterManageViewsPage() {
     }
   };
 
-  const columns = useWaterManageColumns(handleViewItem, handleUpdateItem, user?.role);
+  const columns = useWaterManageColumns(handleViewItem, handleUpdateItem, handleDeleteItem, user?.role);
 
   useEffect(() => {
     const getUser = async () => {

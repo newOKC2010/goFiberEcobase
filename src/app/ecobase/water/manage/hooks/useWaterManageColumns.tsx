@@ -4,6 +4,7 @@ import { USER_ROLES } from '@/global/globalAuth';
 export const useWaterManageColumns = (
   onView: (item: EcobaseData) => void,
   onEdit: (item: EcobaseData) => void,
+  onDelete: (item: EcobaseData) => void,
   userRole?: string
 ) => {
   const canDelete = userRole === USER_ROLES.ADMIN || userRole === USER_ROLES.SUPER_ADMIN;
@@ -92,6 +93,7 @@ export const useWaterManageColumns = (
           {canDelete && (
             <div className="group relative">
               <button
+                onClick={() => onDelete(item)}
                 className="p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
               >
                 <span className="material-symbols-outlined text-xl" style={{ fontVariationSettings: "'wght' 700" }}>

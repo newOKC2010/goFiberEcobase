@@ -42,7 +42,7 @@ export default function WaterManageTableSection({
             </button>
           )}
         </div>
-        <div className="flex items-center gap-2">
+        <div className={`flex items-center gap-2 ${loading ? 'pointer-events-none opacity-50' : ''}`}>
           <span className="font-bold text-gray-500 text-xs">แสดงต่อหน้า</span>
           <Dropdown
             options={limitOptions}

@@ -71,6 +71,15 @@ export interface UpdateResponse {
   message: string;
 }
 
+export interface DeleteRequest {
+  id: number;
+}
+
+export interface DeleteResponse {
+  success: boolean;
+  message: string;
+}
+
 export interface ViewsQuery {
   start_date?: string;
   end_date?: string;

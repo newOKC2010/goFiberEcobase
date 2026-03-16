@@ -14,7 +14,7 @@ export function proxy(request: NextRequest) {
 
   // ถ้ามี token และอยู่หน้า /auth ให้ไปหน้า /req/report
   if (pathname === '/auth' && token) {
-    return NextResponse.redirect(new URL('/ecobase/water', request.url));
+    return NextResponse.redirect(new URL('/ecobase/water/dashboard', request.url));
   }
 
   // ป้องกัน cache สำหรับหน้า /ecobase/* (ป้องกัน bfcache)
