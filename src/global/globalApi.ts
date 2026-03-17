@@ -1,4 +1,4 @@
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL
+﻿export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL
 
 export const API_ENDPOINTS = {
   AUTH: {
@@ -21,5 +21,11 @@ export const API_ENDPOINTS = {
     ADD: '/ecobase-water/add',
     UPDATE: '/ecobase-water/update',
     DELETE: '/ecobase-water/delete',
+  },
+  WASTE_MANAGE: {
+    VIEWS: '/ecobase-waste/views',
+    ADD: '/ecobase-waste/add',
+    UPDATE: '/ecobase-waste/update',
+    DELETE: '/ecobase-waste/delete',
   },
 }
