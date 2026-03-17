@@ -131,8 +131,7 @@ export default function StatusBarChart({ data, loading, onCardClick, onBarClick 
         return (
           <div
             key={item.key}
-            className="bg-white rounded-2xl p-4 border border-gray-200 shadow-sm hover:shadow-md transition-all cursor-pointer"
-            onClick={() => onCardClick?.(item.key, item.label)}
+            className="bg-white rounded-2xl p-4 border border-gray-200 shadow-sm hover:shadow-md transition-all"
           >
             <div className="flex items-center gap-2 mb-3">
               <span

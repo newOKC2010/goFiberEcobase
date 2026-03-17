@@ -5,6 +5,7 @@ import { showAlert } from '@/global/globalSwal';
 import { WasteSumData } from '@/app/ecobase/waste/dashboard/utils/types';
 import { getWasteSumData } from '@/app/ecobase/waste/dashboard/service/servicesDashboardWaste';
 import WasteSummaryCards from '@/app/ecobase/waste/dashboard/components/WasteSummaryCards';
+import WasteGroupedBarChart from '@/app/ecobase/waste/dashboard/components/WasteGroupedBarChart';
 import HeaderFiltersDate from '@/components/dataPicker/headerFiltersDate';
 
 export default function WasteDashboardPage() {
@@ -100,6 +101,7 @@ export default function WasteDashboardPage() {
         </div>
 
         <WasteSummaryCards data={sumData} loading={loading} />
+        <WasteGroupedBarChart data={sumData} loading={loading} />
 
       </div>
     </div>

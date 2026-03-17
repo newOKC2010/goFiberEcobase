@@ -153,7 +153,7 @@ export default function MetricLineChart({ data, metricKey, title, unit, color, i
                     setHoveredPoint(index);
                   }}
                   onMouseLeave={() => { setTooltip(null); setHoveredPoint(null); }}
-                  onClick={() => onPointClick?.(data[index].year, data[index].month)}
+                  onClick={() => { if (point.value > 0) onPointClick?.(data[index].year, data[index].month); }}
                 />
                 <circle cx={point.x} cy={point.y} r={hoveredPoint === index ? 5 : 3}
                   fill={strokeColor} stroke="white" strokeWidth="1.5"
