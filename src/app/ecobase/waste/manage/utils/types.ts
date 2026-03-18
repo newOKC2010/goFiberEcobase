@@ -29,3 +29,8 @@ export interface WasteAddRequest {
   amount: number;
   record_date: string;
 }
+
+export interface WasteUpdateRequest {
+  id: number;
+  amount: number;
+}

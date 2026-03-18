@@ -1,16 +1,19 @@
 ﻿'use client';
 
 import { useState, useEffect } from 'react';
-import { showAlert } from '@/global/globalSwal';
+import { showAlert, showConfirm } from '@/global/globalSwal';
 import { PaginationData } from '@/components/pagination/handler/handlerPagination';
-import { WasteData, WasteAddRequest } from '@/app/ecobase/waste/manage/utils/types';
+import { WasteData, WasteAddRequest, WasteUpdateRequest } from '@/app/ecobase/waste/manage/utils/types';
 import { getWasteViewsData } from '@/app/ecobase/waste/manage/service/servicesWasteManageViews';
 import { addWasteData } from '@/app/ecobase/waste/manage/service/servicesWasteManageAdd';
+import { updateWasteData } from '@/app/ecobase/waste/manage/service/servicesWasteManageUpdate';
+import { deleteWasteData } from '@/app/ecobase/waste/manage/service/servicesWasteManageDelete';
 import { validateWasteSearchFilters } from '@/app/ecobase/waste/manage/handler/handlerValidation';
 import { useWasteManageColumns } from '@/app/ecobase/waste/manage/hooks/useWasteManageColumns';
 import WasteManageHeader from '@/app/ecobase/waste/manage/components/WasteManageHeader';
 import WasteManageTableSection from '@/app/ecobase/waste/manage/components/WasteManageTableSection';
 import WasteAddModal from '@/app/ecobase/waste/manage/components/add/WasteAddModal';
+import WasteUpdateModal from '@/app/ecobase/waste/manage/components/update/WasteUpdateModal';
 import { checkAuth, UserStaffInfo } from '@/global/globalAuth';
 
 const LIMIT_OPTIONS = [
@@ -31,6 +34,8 @@ export default function WasteManagePage() {
   const [user, setUser] = useState<UserStaffInfo | null>(null);
   const [addOpen, setAddOpen] = useState(false);
   const [addLoading, setAddLoading] = useState(false);
+  const [editItem, setEditItem] = useState<WasteData | null>(null);
+  const [editLoading, setEditLoading] = useState(false);
 
   type FilterOverride = { startDate?: string; endDate?: string };
 
@@ -105,9 +110,54 @@ export default function WasteManagePage() {
     }
   };
 
+  const handleEditSubmit = async (req: WasteUpdateRequest) => {
+    setEditLoading(true);
+    const targetPage = pagination.count === 1 && pagination.current_page > 1
+      ? pagination.current_page - 1
+      : pagination.current_page;
+
+    try {
+      await updateWasteData(req);
+      showAlert('แก้ไขข้อมูลสำเร็จ', 'แก้ไขข้อมูลขยะเรียบร้อยแล้ว', 'success');
+      setEditItem(null);
+      fetchData(pagination.current_page, undefined, undefined, true);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'เกิดข้อผิดพลาด';
+      showAlert('แก้ไขไม่สำเร็จ', msg, 'error');
+      setEditItem(null);
+      fetchData(targetPage, undefined, undefined, true);
+    } finally {
+      setEditLoading(false);
+    }
+  };
+
+  const handleDeleteItem = async (item: WasteData) => {
+    const confirmed = await showConfirm(
+      `ต้องการลบข้อมูลขยะ "${item.waste_type}" ปริมาณ ${item.amount} กก. บันทึกโดย "${item.checked_by}" ใช่หรือไม่?`,
+      {},
+      { confirm: '#ef4444', cancel: '#6b7280' },
+      { confirm: 'ลบข้อมูล', cancel: 'ยกเลิก' }
+    );
+    if (!confirmed) return;
+
+    const targetPage = pagination.count === 1 && pagination.current_page > 1
+      ? pagination.current_page - 1
+      : pagination.current_page;
+
+    try {
+      await deleteWasteData(item.id);
+      showAlert('ลบข้อมูลสำเร็จ', 'ลบข้อมูลขยะเรียบร้อยแล้ว', 'success');
+      fetchData(targetPage, undefined, undefined, true);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'เกิดข้อผิดพลาด';
+      showAlert('ลบข้อมูลไม่สำเร็จ', msg, 'error');
+      fetchData(targetPage, undefined, undefined, true);
+    }
+  };
+
   const columns = useWasteManageColumns(
-    (_item) => showAlert('แจ้งเตือน', 'ฟีเจอร์แก้ไขจะเพิ่มในเร็วๆ นี้', 'info'),
-    (_item) => showAlert('แจ้งเตือน', 'ฟีเจอร์ลบจะเพิ่มในเร็วๆ นี้', 'info'),
+    (item) => setEditItem(item),
+    handleDeleteItem,
     user?.role
   );
 
@@ -151,6 +201,14 @@ export default function WasteManagePage() {
         onClose={() => setAddOpen(false)}
         onSubmit={handleAddSubmit}
         loading={addLoading}
+      />
+
+      <WasteUpdateModal
+        isOpen={!!editItem}
+        onClose={() => setEditItem(null)}
+        onSubmit={handleEditSubmit}
+        data={editItem}
+        loading={editLoading}
       />
     </div>
   );

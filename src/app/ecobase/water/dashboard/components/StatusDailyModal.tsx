@@ -41,7 +41,11 @@ export default function StatusDailyModal({
         const res = await getDailyData({ start_date: startDate, end_date: endDate, start_time: startTime, end_time: endTime });
         let filtered = res.data || [];
         if (statusFilter) {
-          filtered = filtered.filter(d => d[statusFieldKey] === statusFilter);
+          if (statusFilter === 'ไม่มีข้อมูล') {
+            filtered = filtered.filter(d => !d[statusFieldKey] || d[statusFieldKey] === null);
+          } else {
+            filtered = filtered.filter(d => d[statusFieldKey] === statusFilter);
+          }
         }
         setData(filtered);
       } catch {

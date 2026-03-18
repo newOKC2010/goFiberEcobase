@@ -36,7 +36,7 @@ export const RegisterModal = ({ isOpen, onClose }: RegisterModalProps) => {
       isOpen={isOpen}
       onClose={handleClose}
       title="สมัครใช้งาน"
-      contentClassName="!bg-white/80 !backdrop-blur-xl !border !border-white/50"
+      contentClassName="!bg-white"
       icon={
         <span
           className="material-symbols-outlined text-emerald-500"
