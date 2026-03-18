@@ -25,7 +25,7 @@ func DeleteWasteRecord(db *bun.DB, id int, role string) error {
 		Scan(ctx)
 
 	if err != nil {
-		return errors.New("ไม่พบข้อมูล")
+		return errors.New("ไม่พบข้อมูลที่ต้องการลบ หรือข้อมูลมีการ ลบไปแล้ว")
 	}
 
 	now := time.Now()

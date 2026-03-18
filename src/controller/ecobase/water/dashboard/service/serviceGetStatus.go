@@ -15,10 +15,6 @@ func GetStatusPercentage(db *bun.DB, userID int, role string, startDate, endDate
 		Table("main_ecobase").
 		Where("deleted_at IS NULL")
 
-	if role != "admin" && role != "super_admin" {
-		baseQuery = baseQuery.Where("checked_by = ?", userID)
-	}
-
 	if startDate != "" && endDate != "" {
 		baseQuery = baseQuery.Where("checked_date BETWEEN ? AND ?", startDate, endDate)
 	}

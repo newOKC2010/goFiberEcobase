@@ -24,10 +24,6 @@ func GetAverageData(db *bun.DB, userID int, role string, startDate, endDate, sta
 		ColumnExpr("ROUND(AVG(residual_chlorine)::numeric, 2) as residual_chlorine_avg").
 		Where("deleted_at IS NULL")
 
-	if role != "admin" && role != "super_admin" {
-		query = query.Where("checked_by = ?", userID)
-	}
-
 	if startDate != "" && endDate != "" {
 		query = query.Where("checked_date BETWEEN ? AND ?", startDate, endDate)
 	}

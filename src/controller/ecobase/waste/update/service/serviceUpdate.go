@@ -20,7 +20,7 @@ func UpdateWasteAmount(db *bun.DB, id int, amount float64, userID int, role stri
 		Scan(ctx)
 
 	if err != nil {
-		return errors.New("ไม่พบข้อมูล")
+		return errors.New("ไม่พบข้อมูลที่ต้องการแก้ไข หรือข้อมูลมีการ ลบไปแล้ว")
 	}
 
 	if role != "admin" && role != "super_admin" {

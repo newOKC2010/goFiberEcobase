@@ -38,10 +38,6 @@ func GetDailyData(db *bun.DB, userID int, role string, startDate, endDate, start
 		ColumnExpr("ROUND(SUM(sludge_removal)::numeric, 2) as sludge_removal_sum").
 		Where("deleted_at IS NULL")
 
-	if role != "admin" && role != "super_admin" {
-		query = query.Where("checked_by = ?", userID)
-	}
-
 	if startDate != "" && endDate != "" {
 		query = query.Where("checked_date BETWEEN ? AND ?", startDate, endDate)
 	}
@@ -71,7 +67,7 @@ func GetDailyData(db *bun.DB, userID int, role string, startDate, endDate, start
 			SludgeRemoval:     day.SludgeRemoval,
 		}
 
-		var statusData struct {
+		type DayStatusRow struct {
 			TreatmentSystemStatusName *string `bun:"treatment_system_status_name"`
 			WaterPumpStatusName       *string `bun:"water_pump_status_name"`
 			AeratorStatusName         *string `bun:"aerator_status_name"`
@@ -79,6 +75,8 @@ func GetDailyData(db *bun.DB, userID int, role string, startDate, endDate, start
 			ChemicalMixerStatusName   *string `bun:"chemical_mixer_status_name"`
 			SludgePumpStatusName      *string `bun:"sludge_pump_status_name"`
 		}
+
+		var allRows []DayStatusRow
 
 		statusQuery := db.NewSelect().
 			TableExpr("main_ecobase me").
@@ -93,25 +91,51 @@ func GetDailyData(db *bun.DB, userID int, role string, startDate, endDate, start
 			Where("EXTRACT(MONTH FROM me.checked_date) = ?", day.Month).
 			Where("EXTRACT(DAY FROM me.checked_date) = ?", day.Day)
 
-		if role != "admin" && role != "super_admin" {
-			statusQuery = statusQuery.Where("me.checked_by = ?", userID)
-		}
-
-		statusQuery = statusQuery.Order("me.checked_time DESC").Limit(1)
-
-		if err := statusQuery.Scan(ctx, &statusData); err != nil {
+		if err := statusQuery.Scan(ctx, &allRows); err != nil {
 			return nil, err
 		}
 
-		item.TreatmentSystemStatusName = statusData.TreatmentSystemStatusName
-		item.WaterPumpStatusName = statusData.WaterPumpStatusName
-		item.AeratorStatusName = statusData.AeratorStatusName
-		item.WastewaterMixerStatusName = statusData.WastewaterMixerStatusName
-		item.ChemicalMixerStatusName = statusData.ChemicalMixerStatusName
-		item.SludgePumpStatusName = statusData.SludgePumpStatusName
+		item.TreatmentSystemStatusName = worstStatusName(allRows, func(r DayStatusRow) *string { return r.TreatmentSystemStatusName })
+		item.WaterPumpStatusName = worstStatusName(allRows, func(r DayStatusRow) *string { return r.WaterPumpStatusName })
+		item.AeratorStatusName = worstStatusName(allRows, func(r DayStatusRow) *string { return r.AeratorStatusName })
+		item.WastewaterMixerStatusName = worstStatusName(allRows, func(r DayStatusRow) *string { return r.WastewaterMixerStatusName })
+		item.ChemicalMixerStatusName = worstStatusName(allRows, func(r DayStatusRow) *string { return r.ChemicalMixerStatusName })
+		item.SludgePumpStatusName = worstStatusName(allRows, func(r DayStatusRow) *string { return r.SludgePumpStatusName })
 
 		dailyData = append(dailyData, item)
 	}
 
 	return dailyData, nil
+}
+
+func statusPriority(name *string) int {
+	if name == nil {
+		return 0
+	}
+	switch *name {
+	case "ผิดปกติ":
+		return 4
+	case "ซ่อมบำรุง":
+		return 3
+	case "ไม่ได้ใช้งาน":
+		return 2
+	case "ปกติ":
+		return 1
+	default:
+		return 0
+	}
+}
+
+func worstStatusName[T any](rows []T, getter func(T) *string) *string {
+	var worst *string
+	worstP := -1
+	for _, r := range rows {
+		val := getter(r)
+		p := statusPriority(val)
+		if p > worstP {
+			worstP = p
+			worst = val
+		}
+	}
+	return worst
 }

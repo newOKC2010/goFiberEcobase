@@ -24,10 +24,6 @@ func GetSumData(db *bun.DB, userID int, role string, startDate, endDate, startTi
 		ColumnExpr("ROUND(SUM(sludge_removal)::numeric, 2) as sludge_removal_sum").
 		Where("deleted_at IS NULL")
 
-	if role != "admin" && role != "super_admin" {
-		query = query.Where("checked_by = ?", userID)
-	}
-
 	if startDate != "" && endDate != "" {
 		query = query.Where("checked_date BETWEEN ? AND ?", startDate, endDate)
 	}

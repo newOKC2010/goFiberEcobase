@@ -29,7 +29,6 @@ func GetWasteViews(db *bun.DB) fiber.Handler {
 			})
 		}
 
-		handlerWasteViews.SetDefaultDateIfNeeded(&query)
 		handlerWasteViews.SetDefaultPagination(&query)
 
 		if err := handlerWasteViews.ValidateDateRange(query); err != nil {
