@@ -6,6 +6,8 @@ import (
 	"github.com/gofiber/fiber/v2"
 	"github.com/uptrace/bun"
 
+	mainAddFireExt "go-fiber-ecobase/src/controller/ecobase/fireExt/fireBodyExt/add"
+	mainViewsFireExt "go-fiber-ecobase/src/controller/ecobase/fireExt/fireBodyExt/views"
 	mainAddWaste "go-fiber-ecobase/src/controller/ecobase/waste/add"
 	mainDeleteWaste "go-fiber-ecobase/src/controller/ecobase/waste/delete"
 	mainUpdateWaste "go-fiber-ecobase/src/controller/ecobase/waste/update"
@@ -34,4 +36,10 @@ func SetupEcobaseRoutes(app fiber.Router, db *bun.DB) {
 	prefixWaste.Post("/add", middleware.AuthGuards(db, nil), ratelimit.RateLimitByUsers(20, 1*time.Minute), mainAddWaste.AddWasteData(db))
 	prefixWaste.Put("/update", middleware.AuthGuards(db, nil), ratelimit.RateLimitByUsers(20, 1*time.Minute), mainUpdateWaste.UpdateWasteData(db))
 	prefixWaste.Delete("/delete", middleware.AuthGuards(db, nil), ratelimit.RateLimitByUsers(20, 1*time.Minute), mainDeleteWaste.DeleteWasteData(db))
+
+	// fire extinguisher
+	prefixFireExt := app.Group("/ecobase-fire-ext")
+
+	prefixFireExt.Get("/views", middleware.AuthGuards(db, nil), ratelimit.RateLimitByUsers(100, 1*time.Minute), mainViewsFireExt.GetFireExtViews(db))
+	prefixFireExt.Post("/add", middleware.AuthGuards(db, nil), ratelimit.RateLimitByUsers(20, 1*time.Minute), mainAddFireExt.AddFireExtData(db))
 }
