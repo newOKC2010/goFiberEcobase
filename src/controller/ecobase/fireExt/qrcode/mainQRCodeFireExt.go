@@ -9,8 +9,8 @@ import (
 	"github.com/skip2/go-qrcode"
 	"github.com/uptrace/bun"
 
-	loadenv "go-fiber-ecobase/src/loadenv"
 	modelEcobase "go-fiber-ecobase/src/database/models/ecobase"
+	loadenv "go-fiber-ecobase/src/loadenv"
 )
 
 func GetFireExtQRCode(db *bun.DB) fiber.Handler {
@@ -38,7 +38,7 @@ func GetFireExtQRCode(db *bun.DB) fiber.Handler {
 		}
 
 		baseURL := loadenv.LoadFrontendURL()
-		targetURL := fmt.Sprintf("%s/fire-ext/%s", baseURL, record.Code)
+		targetURL := fmt.Sprintf("%s/fire-Ext-public/%s", baseURL, record.Code)
 
 		png, err := qrcode.Encode(targetURL, qrcode.Medium, 256)
 		if err != nil {

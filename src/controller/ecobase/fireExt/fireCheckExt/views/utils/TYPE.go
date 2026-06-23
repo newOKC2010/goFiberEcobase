@@ -3,16 +3,17 @@ package utilsFireCheckViews
 import "time"
 
 type FireCheckData struct {
-	ID             int       `json:"id"`
-	ExtinguisherID int       `json:"extinguisher_id"`
-	InspectedAt    string    `json:"inspected_at"`
-	HoseOk         *bool     `json:"hose_ok"`
-	HandleOk       *bool     `json:"handle_ok"`
-	BodyOk         *bool     `json:"body_ok"`
-	GaugeOk        *bool     `json:"gauge_ok"`
-	ObstructionOk  *bool     `json:"obstruction_ok"`
-	InspectorID    *int64    `json:"inspector_id"`
-	CreatedAt      time.Time `json:"created_at"`
+	ID               int       `json:"id"`
+	ExtinguisherID   int       `json:"extinguisher_id"`
+	ExtinguisherCode string    `json:"extinguisher_code"`
+	InspectedAt      string    `json:"inspected_at"`
+	HoseOk           *bool     `json:"hose_ok"`
+	HandleOk         *bool     `json:"handle_ok"`
+	BodyOk           *bool     `json:"body_ok"`
+	GaugeOk          *bool     `json:"gauge_ok"`
+	ObstructionOk    *bool     `json:"obstruction_ok"`
+	InspectorID      *int64    `json:"inspector_id"`
+	CreatedAt        time.Time `json:"created_at"`
 }
 
 type QueryParams struct {

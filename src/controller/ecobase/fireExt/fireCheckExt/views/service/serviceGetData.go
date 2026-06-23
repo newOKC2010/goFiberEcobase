@@ -39,7 +39,7 @@ func GetAllFireCheckData(db *bun.DB, extinguisherID, page, limit int, startDate,
 		query = query.Offset(offset).Limit(limit)
 	}
 
-	err = query.Order("fei.inspected_at ASC").Scan(ctx)
+	err = query.Order("fei.inspected_at ASC").Relation("Extinguisher").Scan(ctx)
 	if err != nil {
 		return nil, 0, err
 	}
@@ -51,17 +51,22 @@ func convertToFireCheckData(records []modelEcobase.FireExtinguisherInspection) [
 	var data []utilsFireCheckViews.FireCheckData
 
 	for _, r := range records {
+		code := ""
+		if r.Extinguisher != nil {
+			code = r.Extinguisher.Code
+		}
 		data = append(data, utilsFireCheckViews.FireCheckData{
-			ID:             r.ID,
-			ExtinguisherID: r.ExtinguisherID,
-			InspectedAt:    r.InspectedAt.Format("2006-01-02"),
-			HoseOk:         r.HoseOk,
-			HandleOk:       r.HandleOk,
-			BodyOk:         r.BodyOk,
-			GaugeOk:        r.GaugeOk,
-			ObstructionOk:  r.ObstructionOk,
-			InspectorID:    r.InspectorID,
-			CreatedAt:      r.CreatedAt,
+			ID:               r.ID,
+			ExtinguisherID:   r.ExtinguisherID,
+			ExtinguisherCode: code,
+			InspectedAt:      r.InspectedAt.Format("2006-01-02"),
+			HoseOk:           r.HoseOk,
+			HandleOk:         r.HandleOk,
+			BodyOk:           r.BodyOk,
+			GaugeOk:          r.GaugeOk,
+			ObstructionOk:    r.ObstructionOk,
+			InspectorID:      r.InspectorID,
+			CreatedAt:        r.CreatedAt,
 		})
 	}
 
