@@ -30,6 +30,14 @@ const ALL_MENUS = [
       { name: 'Dashboard', path: '/ecobase/waste/dashboard', icon: 'Bar_Chart_4_Bars' },
       { name: 'จัดการข้อมูล', path: '/ecobase/waste/manage', icon: 'edit_note' }
     ]
+  },
+  { 
+    name: 'ถังดับเพลิง', 
+    icon: 'fire_extinguisher', 
+    children: [
+      { name: 'จัดการถัง', path: '/ecobase/fireExt/manage', icon: 'edit_note' },
+      { name: 'บันทึกการตรวจ', path: '/ecobase/fireExt/check', icon: 'checklist' }
+    ]
   }
 ];
 

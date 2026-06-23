@@ -28,4 +28,17 @@ export const API_ENDPOINTS = {
     UPDATE: '/ecobase-waste/update',
     DELETE: '/ecobase-waste/delete',
   },
+  FIRE_EXT_MANAGE: {
+    VIEWS: '/ecobase-fire-ext/views',
+    ADD: '/ecobase-fire-ext/add',
+    UPDATE: '/ecobase-fire-ext/update',
+    DELETE: '/ecobase-fire-ext/delete',
+    QRCODE: (id: number) => `/ecobase-fire-ext/${id}/qrcode`,
+  },
+  FIRE_CHECK_MANAGE: {
+    VIEWS: '/ecobase-fire-check/views',
+    ADD: '/ecobase-fire-check/add',
+    UPDATE: '/ecobase-fire-check/update',
+    DELETE: '/ecobase-fire-check/delete',
+  },
 }
