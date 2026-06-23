@@ -73,11 +73,45 @@ type WasteMain struct {
 	User      *modelAuth.UserEcobase `bun:"rel:belongs-to,join:checked_by=id"`
 }
 
+// Fire Extinguisher models
+type FireExtinguisher struct {
+	bun.BaseModel `bun:"table:fire_extinguishers,alias:fe"`
+
+	ID         int        `bun:"id,pk,autoincrement"`
+	Code       string     `bun:"code,unique,notnull"`   // รหัสถัง
+	Location   *string    `bun:"location"`              // ตำแหน่งที่ติดตั้ง
+	Type       *string    `bun:"type"`                  // ชนิดถัง
+	MfgDate    *time.Time `bun:"mfg_date,type:date"`    // วันที่ผลิต
+	ExpireDate *time.Time `bun:"expire_date,type:date"` // วันหมดอายุ
+	CreatedAt  time.Time  `bun:"created_at,nullzero,default:current_timestamp"`
+	DeletedAt  *time.Time `bun:"deleted_at"` // soft delete
+}
+
+type FireExtinguisherInspection struct {
+	bun.BaseModel `bun:"table:fire_extinguisher_inspections,alias:fei"`
+
+	ID             int        `bun:"id,pk,autoincrement"`
+	ExtinguisherID int        `bun:"extinguisher_id,notnull"`        // FK → fire_extinguishers
+	InspectedAt    time.Time  `bun:"inspected_at,type:date,notnull"` // วันที่ตรวจ
+	HoseOk         *bool      `bun:"hose_ok"`                        // สายฉีด
+	HandleOk       *bool      `bun:"handle_ok"`                      // คันบังคับ
+	BodyOk         *bool      `bun:"body_ok"`                        // ตัวถัง
+	GaugeOk        *bool      `bun:"gauge_ok"`                       // เกจความดัน/น้ำหนัก
+	ObstructionOk  *bool      `bun:"obstruction_ok"`                 // สิ่งกีดขวาง
+	Inspector      *string    `bun:"inspector"`                      // ผู้ตรวจสอบ
+	CreatedAt      time.Time  `bun:"created_at,nullzero,default:current_timestamp"`
+	DeletedAt      *time.Time `bun:"deleted_at"` // soft delete
+
+	Extinguisher *FireExtinguisher `bun:"rel:belongs-to,join:extinguisher_id=id"`
+}
+
 func GetModelsEcobase() []interface{} {
 	return []interface{}{
 		(*EcobaseStatus)(nil),
 		(*MainEcobase)(nil),
 		(*WasteType)(nil),
 		(*WasteMain)(nil),
+		(*FireExtinguisher)(nil),
+		(*FireExtinguisherInspection)(nil),
 	}
 }
