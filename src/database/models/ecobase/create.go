@@ -98,7 +98,7 @@ type FireExtinguisherInspection struct {
 	BodyOk         *bool      `bun:"body_ok"`                        // ตัวถัง
 	GaugeOk        *bool      `bun:"gauge_ok"`                       // เกจความดัน/น้ำหนัก
 	ObstructionOk  *bool      `bun:"obstruction_ok"`                 // สิ่งกีดขวาง
-	Inspector      *string    `bun:"inspector"`                      // ผู้ตรวจสอบ
+	InspectorID    *int64     `bun:"inspector_id"`                   // FK → user_ecobase
 	CreatedAt      time.Time  `bun:"created_at,nullzero,default:current_timestamp"`
 	DeletedAt      *time.Time `bun:"deleted_at"` // soft delete
 
