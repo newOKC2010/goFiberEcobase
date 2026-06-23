@@ -88,6 +88,13 @@ func LoadMOPHAlert() MOPHAlert {
 	}
 }
 
+func LoadFrontendURL() string {
+	if err := godotenv.Load(); err != nil {
+		panic(err)
+	}
+	return os.Getenv("FRONTEND_URL")
+}
+
 func LoadCORS() CORS {
 	if err := godotenv.Load(); err != nil {
 		panic(err)

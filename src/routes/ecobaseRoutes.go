@@ -14,6 +14,7 @@ import (
 	mainDeleteFireCheck "go-fiber-ecobase/src/controller/ecobase/fireExt/fireCheckExt/delete"
 	mainUpdateFireCheck "go-fiber-ecobase/src/controller/ecobase/fireExt/fireCheckExt/update"
 	mainViewsFireCheck "go-fiber-ecobase/src/controller/ecobase/fireExt/fireCheckExt/views"
+	mainQRCodeFireExt "go-fiber-ecobase/src/controller/ecobase/fireExt/qrcode"
 	mainAddWaste "go-fiber-ecobase/src/controller/ecobase/waste/add"
 	mainDeleteWaste "go-fiber-ecobase/src/controller/ecobase/waste/delete"
 	mainUpdateWaste "go-fiber-ecobase/src/controller/ecobase/waste/update"
@@ -58,4 +59,5 @@ func SetupEcobaseRoutes(app fiber.Router, db *bun.DB) {
 	prefixFireExt.Post("/add", middleware.AuthGuards(db, nil), ratelimit.RateLimitByUsers(20, 1*time.Minute), mainAddFireExt.AddFireExtData(db))
 	prefixFireExt.Put("/update", middleware.AuthGuards(db, []string{"admin", "super_admin"}), ratelimit.RateLimitByUsers(20, 1*time.Minute), mainUpdateFireExt.UpdateFireExtData(db))
 	prefixFireExt.Delete("/delete", middleware.AuthGuards(db, []string{"admin", "super_admin"}), ratelimit.RateLimitByUsers(20, 1*time.Minute), mainDeleteFireExt.DeleteFireExtData(db))
+	prefixFireExt.Get("/:id/qrcode", middleware.AuthGuards(db, nil), ratelimit.RateLimitByUsers(50, 1*time.Minute), mainQRCodeFireExt.GetFireExtQRCode(db))
 }

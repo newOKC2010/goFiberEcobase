@@ -27,6 +27,7 @@ func main() {
 	routes.SetupAuthRoutes(app, conn.Db)
 	routes.SetupEcobaseRoutes(app, conn.Db)
 	routes.SetupDashboardRoutes(app, conn.Db)
+	routes.SetupPublicRoutes(app, conn.Db)
 
 	if err := app.Listen(":" + port); err != nil {
 		log.Fatal(err)
