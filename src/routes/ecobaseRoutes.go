@@ -7,6 +7,8 @@ import (
 	"github.com/uptrace/bun"
 
 	mainAddFireExt "go-fiber-ecobase/src/controller/ecobase/fireExt/fireBodyExt/add"
+	mainDeleteFireExt "go-fiber-ecobase/src/controller/ecobase/fireExt/fireBodyExt/delete"
+	mainUpdateFireExt "go-fiber-ecobase/src/controller/ecobase/fireExt/fireBodyExt/update"
 	mainViewsFireExt "go-fiber-ecobase/src/controller/ecobase/fireExt/fireBodyExt/views"
 	mainAddWaste "go-fiber-ecobase/src/controller/ecobase/waste/add"
 	mainDeleteWaste "go-fiber-ecobase/src/controller/ecobase/waste/delete"
@@ -42,4 +44,6 @@ func SetupEcobaseRoutes(app fiber.Router, db *bun.DB) {
 
 	prefixFireExt.Get("/views", middleware.AuthGuards(db, nil), ratelimit.RateLimitByUsers(100, 1*time.Minute), mainViewsFireExt.GetFireExtViews(db))
 	prefixFireExt.Post("/add", middleware.AuthGuards(db, nil), ratelimit.RateLimitByUsers(20, 1*time.Minute), mainAddFireExt.AddFireExtData(db))
+	prefixFireExt.Put("/update", middleware.AuthGuards(db, []string{"admin", "super_admin"}), ratelimit.RateLimitByUsers(20, 1*time.Minute), mainUpdateFireExt.UpdateFireExtData(db))
+	prefixFireExt.Delete("/delete", middleware.AuthGuards(db, []string{"admin", "super_admin"}), ratelimit.RateLimitByUsers(20, 1*time.Minute), mainDeleteFireExt.DeleteFireExtData(db))
 }
